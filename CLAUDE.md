@@ -4,7 +4,7 @@ Context for Claude Code sessions working on this repo. Read it before changing a
 
 ## What this is
 
-The sales and conversion website for **Banana Highland by Uvest** (Uvest Realty, uvest.homes). Banana Highland is a **residential estate** in Ilishan-Remo, Ogun State. Buyers own a titled plot. Joining the plantain farming programme is **optional**, and the farming earns harvest income while the land appreciates.
+The sales and conversion website for **Banana Highland by Uvest** (Uvest Realty, uvest.homes), live at **https://bananahighland.africa** (deployed on Vercel from `main`). Banana Highland is a **residential estate** in Ilishan-Remo, Ogun State. Buyers own a titled plot. Joining the plantain farming programme is **optional**, and the farming earns harvest income while the land appreciates.
 
 The page's single job is **converting visitors into leads and buyers**. Every section should push towards "Reserve my plot" or "Book inspection".
 
@@ -12,6 +12,10 @@ The page's single job is **converting visitors into leads and buyers**. Every se
 - Sales Lead (receives leads): Godwin Akinkunmi (godwin@uvest.homes)
 - Sales phone: 0810 038 5559
 - Office: 14B HiTech Estate, Lagos Business School, Eti-Osa, Lekki, Lagos
+
+## SEO and sharing
+
+`<head>` sets the canonical URL and Open Graph tags to `https://bananahighland.africa/`, with `img/hero.jpg` as the share image (WhatsApp, Facebook and LinkedIn previews). If the domain changes, update them together.
 
 ## Structure
 
@@ -56,7 +60,7 @@ The form posts to Zoho CRM's `WebToLeadForm` (crm.zoho.com, US data centre):
 - Field names sent: `First Name`, `Last Name`, `Phone` (the Leads module has no Mobile field), `Email`, `Description`, `LEADCF5` (the "product name" custom field = "Banana Highland (website)"), `Lead Status` = New, honeypot `aG9uZXlwb3Q` (must stay empty)
 - `Description` carries the plot choice, inspection date, location, referral code, calculator result and message
 - After submitting, the buyer is redirected to `https://uvest.homes` (change the webform's return URL in Zoho and in `CFG.zoho.returnURL` together)
-- **Location URLs:** Zoho silently drops submissions from pages not listed as the form's location URLs. The list is currently `https://bananahighland.vercel.app/`, `https://bananahighland.vercel.app`, `https://uvest.homes` and Zoho's smart URL. **Add every new domain or path that hosts the page** (Setup > Channels > Webforms > Banana Highland Website > Form location) before going live there.
+- **Location URLs:** Zoho silently drops submissions from pages not listed as the form's location URLs. The list is currently `https://bananahighland.africa` and `https://www.bananahighland.africa` (each with and without a trailing slash), `https://bananahighland.vercel.app` (both forms), `https://uvest.homes` and Zoho's smart URL. **Add every new domain or path that hosts the page** (Setup > Channels > Webforms > Banana Highland Website > Form location) before going live there.
 - **Keys change when the form is edited:** updating the webform regenerated `xnQsjsdp` / `xmIwtLD`. After any change to the webform in Zoho, copy the fresh values from its source code into `CFG.zoho`.
 - If the browser never leaves the page (submission blocked, e.g. in a sandboxed preview), the WhatsApp backup appears after 6 seconds
 - If the Zoho keys are missing or the post fails, the form falls back to a pre-filled WhatsApp message to the sales line, so no lead is lost
