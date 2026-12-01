@@ -429,7 +429,7 @@ const CFG={
   scen:{bear:{name:'Cautious',appr:0.08,farm:60},base:{name:'Base',appr:0.15,farm:140},bull:{name:'Strong',appr:0.25,farm:240}},
   surveyFee:450000,
   // Zoho CRM web-to-lead: connected to the 'Banana Highland Website' Leads webform (assigned to Godwin)
-  zoho:{action:'https://crm.zoho.com/crm/WebToLeadForm',xnQsjsdp:'7b6599acff351e5842d707fe2f127068e97b689aaf3629fadf5910d483869af2',xmIwtLD:'b2e3b3ec519fe4321f41fbc30c674af0055dc9a531dd6e02a73102c748fab41bb06d70b4801db2865428daa5154c2210',actionType:'TGVhZHM=',returnURL:'https://uvest.homes',product:'Banana Highland (website)'}
+  zoho:{action:'https://crm.zoho.com/crm/WebToLeadForm',xnQsjsdp:'42ce13988463d8a8a13dfdc7e0ca28055b1664f28f0748207d7f973fa23b3158',xmIwtLD:'82a888e93b1dc42712de48a5ab0cef6d96e53d58619182be868225c0fe7ea17bdc8d570f8c4ac7c6989a62c3fdfc5920',actionType:'TGVhZHM=',returnURL:'https://uvest.homes',product:'Banana Highland (website)'}
 };
 const PLOTS=[
   {id:'p300',name:'300 sqm',short:'300',tag:'Entry',price:850000,sqm:300,unit:'plots',w:15,h:20,g:[1,1],line:'The lowest way into Banana Highland.'},
@@ -557,18 +557,24 @@ $('lead').addEventListener('submit',e=>{
   $('er').textContent='';
   const c=calc(st.sc,st.yrs),plot=$('pi').selectedOptions[0].textContent;
   const desc=`Interested in: ${plot}\nInspection date: ${v('ins')||'not set'}\nBased in: ${v('loc')}\nReferral code: ${v('ref')||'none'}\nCalculator: ${st.qty} x ${c.p.name}, ${st.yrs} yrs, ${CFG.scen[st.sc].name}, farming ${st.farm?'yes':'no'}: projected ${N(c.total)} (+${P(c.roi)})\nMessage: ${v('msg')||'-'}`;
-  const z=CFG.zoho;
-  if(z.xnQsjsdp&&z.xmIwtLD){try{const f=document.createElement('form');f.method='POST';f.action=z.action;f.acceptCharset='UTF-8';
+  const z=CFG.zoho,btn=$('lead').querySelector('button[type=submit]');
+  // WhatsApp backup: used when Zoho isn't configured, or when the browser never leaves the page (submission blocked)
+  const fallback=()=>{
+    if(btn){btn.disabled=false;btn.textContent=btn.dataset.t||btn.textContent}
+    const wa='https://wa.me/'+CFG.phone+'?text='+encodeURIComponent(`Hello Uvest, I'm ${v('fn')} ${v('ln')} (${v('ph')}). I'd like to reserve at Banana Highland.\n${desc}`);
+    const d=$('done');d.innerHTML='';
+    const h=document.createElement('h3');h.textContent='Almost done, '+v('fn')+'.';
+    const p=document.createElement('p');p.textContent='Tap below to send your details to our team on WhatsApp, or call 0810 038 5559. Pre-launch prices hold until 31 December.';
+    const a=document.createElement('a');a.className='btn b-lime';a.href=wa;a.target='_blank';a.rel='noopener';a.style.marginTop='16px';a.textContent='Send on WhatsApp';
+    d.append(h,p,a);d.classList.add('show');$('lead').style.display='none'};
+  if(z.xnQsjsdp&&z.xmIwtLD){try{
+    const f=document.createElement('form');f.method='POST';f.action=z.action;f.acceptCharset='UTF-8';
     const add=(n,val)=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=val;f.appendChild(i)};
-    add('xnQsjsdp',z.xnQsjsdp);add('xmIwtLD',z.xmIwtLD);add('actionType',z.actionType);add('returnURL',z.returnURL);
-    add('First Name',v('fn'));add('Last Name',v('ln'));add('Phone',v('ph'));add('Email',v('em'));add('LEADCF5',z.product);add('Lead Status','New');add('aG9uZXlwb3Q','');add('Description',desc);
-    document.body.appendChild(f);f.submit();return}catch(err){}}
-  const wa='https://wa.me/'+CFG.phone+'?text='+encodeURIComponent(`Hello Uvest, I'm ${v('fn')} ${v('ln')} (${v('ph')}). I'd like to reserve at Banana Highland.\n${desc}`);
-  const d=$('done');d.innerHTML='';
-  const h=document.createElement('h3');h.textContent='Almost done, '+v('fn')+'.';
-  const p=document.createElement('p');p.textContent='Tap below to send your details to our team on WhatsApp, or call 0810 038 5559. Pre-launch prices hold until 31 December.';
-  const a=document.createElement('a');a.className='btn b-lime';a.href=wa;a.target='_blank';a.rel='noopener';a.style.marginTop='16px';a.textContent='Send on WhatsApp';
-  d.append(h,p,a);d.classList.add('show');$('lead').style.display='none'});
+    add('xnQsjsdp',z.xnQsjsdp);add('zc_gad','');add('xmIwtLD',z.xmIwtLD);add('actionType',z.actionType);add('returnURL',z.returnURL);
+    add('First Name',v('fn'));add('Last Name',v('ln'));add('Phone',v('ph'));add('Email',v('em'));add('Description',desc);add('LEADCF5',z.product);add('Lead Status','New');add('aG9uZXlwb3Q','');
+    if(btn){btn.dataset.t=btn.textContent;btn.disabled=true;btn.textContent='Sending…'}
+    document.body.appendChild(f);f.submit();setTimeout(fallback,6000);return}catch(err){}}
+  fallback()});
 }
 </script>
 </body>
