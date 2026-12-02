@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Banana Highland by Uvest</title>
-<meta name="description" content="Own a titled residential plot in Ilishan-Remo, Ogun State. Until you build, professional farmers grow plantain on it, so your land earns while it appreciates. Pre-launch from ₦850,000.">
+<meta name="description" content="Own a titled residential plot in Ilishan-Remo, Ogun State. Until you build, professional farmers grow plantain on it, so your land earns while it appreciates. Special offer from ₦1,620,000 until 20 December.">
 <link rel="canonical" href="https://bananahighland.africa/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bananahighland.africa/">
 <meta property="og:site_name" content="Banana Highland by Uvest">
 <meta property="og:title" content="Banana Highland: your land should have a day job">
-<meta property="og:description" content="Titled residential plots in Ilishan-Remo, Ogun State, 25 mins from Gateway Agro-Cargo Airport. Pre-launch from ₦850,000 until 31 December.">
+<meta property="og:description" content="Titled residential plots in Ilishan-Remo, Ogun State, 25 mins from Gateway Agro-Cargo Airport. Special offer from ₦1,620,000 until 20 December; prices rise on 21 December.">
 <meta property="og:image" content="https://bananahighland.africa/img/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -169,12 +169,36 @@ input[type=range]{width:100%;accent-color:#027E41;height:44px}
 .tier{border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
 .tier.pop{border-color:var(--g1)}
 .pill{display:flex;align-items:center;border-radius:14px;overflow:hidden;background:var(--g3);font-weight:900}
-.pill span{padding:8px 10px;font:400 19px "Caveat Brush",cursive;color:#0b2a17;flex:none}
-.pill b{flex:1;background:var(--g1);color:#fff;padding:8px 10px;text-align:right;font-size:clamp(18px,1.9vw,22px);white-space:nowrap;border-radius:12px 0 0 12px}
+.pill span{padding:8px 8px;font:400 19px "Caveat Brush",cursive;color:#0b2a17;flex:none}
+.pill b{flex:1;background:var(--g1);color:#fff;padding:8px 10px;text-align:right;font-size:clamp(16px,1.55vw,21px);white-space:nowrap;border-radius:12px 0 0 12px}
 .tier .sz{font-weight:800;color:var(--soft);font-size:14px;letter-spacing:.02em}
 .tier .sv{font-size:15px;color:var(--acc);font-weight:800;min-height:24px}
 .tier p{font-size:15px;color:var(--soft);flex:1}
 .tier .btn{margin-top:8px;width:100%}
+.tier .nx{font-size:15px;color:var(--soft)}
+.tier .nx b{color:var(--ink);white-space:nowrap}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center;background:var(--deep);color:#fff;border-radius:24px;padding:clamp(18px,2.6vw,28px);margin-top:24px}
+.offer h3{font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.1}
+.offer p{color:#d6ecc8;margin-top:6px}
+.cdbig{display:flex;gap:8px}
+.cdbig div{background:#ffffff14;border:1px solid #ffffff2e;border-radius:14px;min-width:68px;padding:8px 10px;text-align:center}
+.cdbig b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:900;line-height:1;color:var(--g3);font-variant-numeric:tabular-nums}
+.cdbig span{font-size:13px;color:#d6ecc8}
+.val{float:right;font-weight:900;color:var(--acc);font-variant-numeric:tabular-nums}
+.hint{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--soft);font:800 14px "Nunito Sans";cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--g1);border-color:var(--g1);color:#fff}
+.inl{display:flex;align-items:center;gap:8px;font-weight:700}
+.inl input{width:110px;min-height:46px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:800 17px "Nunito Sans"}
+input[type=range]:disabled{opacity:.35}
+.today{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.today h3{font-size:19px;font-weight:900;margin-bottom:10px}
+.tbar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}
+.tbar div{height:18px;background:var(--tint);border-radius:9px;overflow:hidden}
+.tbar i{display:block;height:100%;border-radius:9px;background:var(--g1);transition:width .4s}
+.tbar i.cash{background:#b54708}
+.tbar b{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
 /* people, trust, faq, form */
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
 .who{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
@@ -226,18 +250,19 @@ footer p{flex:1;min-width:16em;max-width:110ch}
  .dio{max-height:32vh;margin:0 auto;width:auto}
  .steps .st{min-height:56vh}
  .grid4,.tiers,.proj{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .offer{grid-template-columns:minmax(0,1fr)}
  .stops{grid-template-columns:repeat(3,minmax(0,1fr))}.stops::before{display:none}
  .facts{grid-template-columns:minmax(0,1fr)}
  .fab{display:flex}
  .mini{display:flex;position:sticky;top:60px;z-index:15;justify-content:space-between;gap:10px;background:var(--g1);color:#fff;border-radius:14px;padding:10px 14px;font-size:15px;margin-bottom:12px}.mini b{white-space:nowrap}
 }
 @media(max-width:600px){.links,.nav .btn,.fab .call,.brand span{display:none}.brand img{height:38px}.grid4,.proj,form{grid-template-columns:minmax(0,1fr)}.tiers,.stops{grid-template-columns:repeat(2,minmax(0,1fr))}.nums b{font-size:30px}.dots button{font-size:13px}.who img{aspect-ratio:4/3}.plan{height:190px}}
-@media(max-width:420px){.tiers{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.tiers{grid-template-columns:minmax(0,1fr)}.cdbig div{min-width:0;flex:1}.tbar{grid-template-columns:minmax(0,1fr) auto}.tbar div{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
 <body>
 
-<div class="urgent">Pre-launch prices end <b>31 December</b>. <span id="cd" class="nw"></span></div>
+<div class="urgent" id="urgent">Special offer prices end <b>20 December</b>. <span id="cd" class="nw"></span></div>
 
 <nav><div class="nav">
   <a class="brand" href="#top" aria-label="Banana Highland home"><img class="c" src="img/logo.png" alt="Banana Highland" width="110" height="44"><img class="w" src="img/logo-white.png" alt="" width="110" height="44"><span>by Uvest</span></a>
@@ -252,7 +277,7 @@ footer p{flex:1;min-width:16em;max-width:110ch}
     <h1>Your land should have a <span class="br">day job.</span></h1>
     <p class="lead">Own a titled residential plot, yours to build on later. Until you're ready, professional farmers grow plantain on it, so your land earns harvest income while it rises in value.</p>
     <div class="ctas"><a class="btn b-lime" href="#book">Reserve my plot</a><a class="btn b-ghost" href="#returns">See what it could earn</a></div>
-    <div class="from"><span>Entry plot, 300 sqm<b>₦850,000</b></span><span>Standard plot, 500 sqm<b>₦1,350,000</b></span></div>
+    <div class="from" id="from"><span>300 sqm, special offer<b>₦1,620,000</b></span><span>500 sqm, special offer<b>₦2,000,000</b></span></div>
   </div></div>
 </header>
 <div class="proof"><div class="wrap"><span><b>12 plots</b> gone before pre-launch</span><span><b>7 sold</b> in the first 48 hours</span><span><b>25 mins</b> to Gateway Agro-Cargo Airport</span></div></div>
@@ -281,16 +306,18 @@ footer p{flex:1;min-width:16em;max-width:110ch}
 <section class="band tinted" id="returns">
   <div class="wrap">
     <h2>Your land earns <span class="br">twice.</span></h2>
-    <p class="lead">Its value rises, and its harvest pays you. Each plant below is one year of holding: the stem is your land's value, and the bunch on top is the harvest income you've collected.</p>
+    <p class="lead">Its value rises, and its harvest pays you. Move the sliders to your own view of the market. Each plant is one year of holding: the stem is your land's value, and the bunch on top is the harvest income you've collected.</p>
     <div class="calc">
       <div class="panel" aria-label="Calculator inputs">
         <div class="fld"><span class="lbl">Plot size</span><div class="plots" id="plots"></div></div>
         <div class="fld"><span class="lbl" id="qlbl">How many</span>
           <div class="stepper"><button type="button" id="qm" aria-label="Fewer">−</button><input id="qty" type="number" min="1" max="50" value="1" inputmode="numeric" aria-labelledby="qlbl"><button type="button" id="qp" aria-label="More">+</button></div></div>
-        <div class="fld"><label class="lbl" for="yrs">Hold for <span id="yv">5 years</span></label><input id="yrs" type="range" min="1" max="10" value="5"></div>
-        <div class="fld"><span class="lbl">Scenario</span><div class="seg" id="seg"><button type="button" data-s="bear">Cautious</button><button type="button" data-s="base">Base</button><button type="button" data-s="bull">Strong</button></div></div>
-        <label class="tog"><input type="checkbox" id="farm" checked> Join the farming programme</label>
+        <div class="fld"><label class="lbl" for="yrs">Hold for <span class="val" id="yv">5 years</span></label><input id="yrs" type="range" min="1" max="15" value="5"></div>
+        <div class="fld"><label class="lbl" for="appr">Land value growth a year <span class="val" id="av">15%</span></label><input id="appr" type="range" min="0" max="40" step="1" value="15"><div class="chips" id="chips"></div></div>
+        <div class="fld"><label class="lbl" for="farmr">Harvest income a year <span class="val" id="fv">5%</span></label><input id="farmr" type="range" min="0" max="20" step="0.5" value="5"><small class="hint">As a share of the price you paid, from year 2. An estimate: harvests and market prices vary.</small>
+          <label class="tog"><input type="checkbox" id="farm" checked> Join the farming programme</label></div>
         <label class="tog"><input type="checkbox" id="svy"> Include registered survey fee (₦450,000 per 300–700 sqm plot)</label>
+        <div class="fld" style="margin-top:18px"><label class="lbl" for="inf">Prices in Nigeria rising by</label><div class="inl"><input id="inf" type="number" min="0" max="60" step="0.01" value="14.06" inputmode="decimal"><span>% a year</span></div><small class="hint" id="infsrc">Headline inflation, NBS, October 2026. Change it to test your own view.</small></div>
       </div>
       <div class="panel" aria-live="polite">
         <div class="mini"><span>Projected</span><b id="mv"></b></div>
@@ -298,12 +325,15 @@ footer p{flex:1;min-width:16em;max-width:110ch}
           <div><div style="font-size:15px;color:var(--soft)" id="rl"></div><div class="big" id="tv"></div></div>
           <div class="roi"><b id="roi"></b><span id="ann"></span></div>
         </div>
-        <div class="fig"><svg id="chart" role="img" aria-label="Year by year value, drawn as plantain plants"></svg></div>
-        <div class="legend"><span><i style="background:#cdbfa4"></i>What you paid</span><span><i style="background:#027E41"></i>Land value growth</span><span><i style="background:#F2C811"></i>Harvest income collected</span><span><i style="background:none;border-top:2px dashed #13592D;height:0;vertical-align:4px"></i>What you paid</span></div>
+        <div class="fig"><svg id="chart" role="img" aria-label="Year by year value, drawn as plantain plants, against the cost of living"></svg></div>
+        <div class="legend"><span><i style="background:#cdbfa4"></i>What you paid</span><span><i style="background:#027E41"></i>Land value growth</span><span><i style="background:#F2C811"></i>Harvest income collected</span><span><i style="background:none;border-top:3px dashed #b54708;height:0;vertical-align:4px"></i>Cost of living: what the same naira must grow to, just to keep up</span></div>
         <dl class="kv" id="kv"></dl>
-        <div class="scen" id="scen"></div>
-        <a class="btn b-green" href="#book" id="sendp" style="width:100%;margin-top:16px">Lock in this price, book an inspection</a>
-        <p class="note">Illustrative scenarios, not a promise or guarantee. Harvest payouts vary with yield and market prices, and land values can rise more slowly or fall. Harvest income is counted from year 2, after the first audited cycle. Farming terms are set out in the participation agreement.</p>
+        <div class="today"><h3>In today's money, after <span id="ty">5 years</span></h3>
+          <div class="tbar"><span>Your plot and harvest</span><div><i id="tb1"></i></div><b id="tv1"></b></div>
+          <div class="tbar"><span>The same naira kept as cash</span><div><i id="tb2" class="cash"></i></div><b id="tv2"></b></div>
+          <p class="note" id="tnote" style="margin-top:6px"></p></div>
+        <a class="btn b-green" href="#book" id="sendp" style="width:100%;margin-top:16px">Lock in the offer price, book an inspection</a>
+        <p class="note">Illustrative only, not a promise or guarantee. Land values can rise more slowly or fall, and harvest payouts vary with yield and market prices. Harvest income is counted from year 2, after the first audited cycle; farming terms are set out in the participation agreement. "Today's money" divides future values by the price rise you set above.</p>
       </div>
     </div>
   </div>
@@ -336,11 +366,12 @@ footer p{flex:1;min-width:16em;max-width:110ch}
 
 <section class="band" id="pricing">
   <div class="wrap">
-    <h2>Pre-launch prices, <span class="br">drawn to scale.</span></h2>
+    <h2>Special offer prices, <span class="br">drawn to scale.</span></h2>
     <p class="lead">Every option side by side at the same scale. Tap one to reserve it. Flexible payment plans are available: ask our team for the estate pack.</p>
+    <div class="offer" id="offer"><div><h3>Special offer ends 20 December</h3><p id="offerp">On 21 December the 500 sqm plot goes to ₦3,500,000 and the 300 sqm plot to ₦2,835,000.</p></div><div class="cdbig" id="cdbig" aria-live="off"></div></div>
     <div class="plan" id="planbox"><svg id="plan" role="img" aria-label="Plot sizes drawn to scale"></svg></div>
     <div class="tiers" id="tiers"></div>
-    <p class="note">Registered survey is ₦450,000 for plots of 300–700 sqm. The development fee is communicated when development starts. Bulk sizes follow the estate's plot convention: an acre is 6 plots and a hectare 15 plots of 500 sqm.</p>
+    <p class="note">Registered survey is ₦450,000 for plots of 300–700 sqm. The development fee is communicated when development starts. Bulk sizes follow the estate's plot convention: an acre is 6 plots and a hectare 15 plots of 500 sqm, with a bulk discount on the 500 sqm price.</p>
   </div>
 </section>
 
@@ -416,7 +447,7 @@ footer p{flex:1;min-width:16em;max-width:110ch}
 </section>
 <div class="leaves" aria-hidden="true"></div>
 
-<footer><div class="wrap"><img src="img/logo.png" alt="Banana Highland" width="120" height="48"><p><b>Banana Highland, a new development by Uvest Realty.</b> Banana Highland is a residential estate. Participation in the farming programme is optional and governed by a separate per-cycle agreement with the farm management company. Farming payouts are not guaranteed and depend on harvest and market conditions. Calculator figures are illustrative scenarios, not forecasts or offers. Prices shown are pre-launch prices valid until 31 December 2026 and may change afterwards.</p></div></footer>
+<footer><div class="wrap"><img src="img/logo.png" alt="Banana Highland" width="120" height="48"><p><b>Banana Highland, a new development by Uvest Realty.</b> Banana Highland is a residential estate. Participation in the farming programme is optional and governed by a separate per-cycle agreement with the farm management company. Farming payouts are not guaranteed and depend on harvest and market conditions. Calculator figures are illustrative scenarios, not forecasts or offers. Special offer prices are valid until 20 December 2026, 11:59pm WAT; the prices shown for 21 December onwards are Uvest's list prices from that date.</p></div></footer>
 
 <div class="fab"><a class="btn b-green call" href="tel:+2348100385559">Call 0810 038 5559</a><a class="btn b-lime" href="#book">Book inspection</a></div>
 
@@ -430,21 +461,28 @@ footer p{flex:1;min-width:16em;max-width:110ch}
 {
 /* ===== SETTINGS: Finance and the web team edit only this block ===== */
 const CFG={
-  deadline:'2026-12-31T23:59:59+01:00',
+  offerEnds:'2026-12-20T23:59:59+01:00',   // special offer countdown; after this the page switches to list prices
   phone:'2348100385559',
-  // Illustrative rates. appr = land value growth per year on the purchase price.
-  // farm = net harvest profit per sqm per year (after costs, management fee and reserve), from year 2.
-  scen:{bear:{name:'Cautious',appr:0.08,farm:60},base:{name:'Base',appr:0.15,farm:140},bull:{name:'Strong',appr:0.25,farm:240}},
+  // Calculator starting values (buyers can move every one). appr = land value growth a year;
+  // farm = harvest income a year as a share of the price paid, from year 2 (an estimate, never guaranteed).
+  calc:{appr:0.15,farm:0.05,yrs:5,presets:[['Cautious',0.08],['Steady',0.15],['Strong',0.25]]},
+  inflation:0.1406, inflationSource:'Headline inflation, NBS, October 2026',
   surveyFee:450000,
   // Zoho CRM web-to-lead: connected to the 'Banana Highland Website' Leads webform (assigned to Godwin)
   zoho:{action:'https://crm.zoho.com/crm/WebToLeadForm',xnQsjsdp:'ad37f31c31c0dfb212c5cc219a89e624184a9170626e9cea8e6752791ad98669',xmIwtLD:'7050f699d4ab391a6613962c212722aff79bffb9850f23c6ad4f81fdb2048639c2110c08ee48e1b33083c0dc7593f050',actionType:'TGVhZHM=',returnURL:'https://uvest.homes',product:'Banana Highland (website)'}
 };
+// offer = special offer price; list = price from 21 December. Bulk sizes are priced from the 500 sqm plot
+// with a bulk discount (plots x 500 sqm price x (1 - disc)), rounded to the nearest N50,000.
+const R50=v=>Math.round(v/5e4)*5e4;
 const PLOTS=[
-  {id:'p300',name:'300 sqm',short:'300',tag:'Entry',price:850000,sqm:300,unit:'plots',w:15,h:20,g:[1,1],line:'The lowest way into Banana Highland.'},
-  {id:'p500',name:'500 sqm',short:'500',tag:'Standard',price:1350000,sqm:500,unit:'plots',w:20,h:25,g:[1,1],pop:1,line:'Room for a family home, the most chosen size.'},
-  {id:'acre',name:'1 acre',short:'1 ac',tag:'Bulk',price:7500000,sqm:3000,unit:'acres',w:60,h:50,g:[3,2],save:6*1350000-7500000,line:'Six standard plots at a bulk price.'},
-  {id:'ha',name:'1 hectare',short:'1 ha',tag:'Bulk',price:19000000,sqm:7500,unit:'hectares',w:100,h:75,g:[5,3],save:15*1350000-19000000,line:'Fifteen plots for the largest harvest share.'}
+  {id:'p300',name:'300 sqm',short:'300',tag:'Entry',offer:1620000,list:2835000,sqm:300,unit:'plots',w:15,h:20,g:[1,1],line:'The lowest way into Banana Highland.'},
+  {id:'p500',name:'500 sqm',short:'500',tag:'Standard',offer:2000000,list:3500000,sqm:500,unit:'plots',w:20,h:25,g:[1,1],pop:1,line:'Room for a family home, the most chosen size.'},
+  {id:'acre',name:'1 acre',short:'1 ac',tag:'Bulk',plots:6,disc:0.05,sqm:3000,unit:'acres',w:60,h:50,g:[3,2],line:'Six standard plots at a bulk price.'},
+  {id:'ha',name:'1 hectare',short:'1 ha',tag:'Bulk',plots:15,disc:0.075,sqm:7500,unit:'hectares',w:100,h:75,g:[5,3],line:'Fifteen plots for the largest harvest share.'}
 ];
+{const std=PLOTS[1];for(const p of PLOTS)if(p.plots){p.offer=R50(p.plots*std.offer*(1-p.disc));p.list=R50(p.plots*std.list*(1-p.disc));p.save=p.plots*std.offer-p.offer}}
+const OFFER=Date.now()<new Date(CFG.offerEnds).getTime();
+for(const p of PLOTS)p.price=OFFER?p.offer:p.list;
 /* ================================================================== */
 const $=id=>document.getElementById(id);
 const N=v=>'₦'+Math.round(v).toLocaleString('en-NG');
@@ -452,9 +490,18 @@ const S=v=>v>=1e6?'₦'+(v/1e6).toFixed(v>=1e8?0:1).replace(/\.0$/,'')+'m':'₦'
 const P=v=>(v*100).toFixed(0)+'%';
 const watch=(el,fn)=>{const o=new ResizeObserver(fn);o.observe(el);return o};
 
-// countdown
-const tick=()=>{const ms=new Date(CFG.deadline)-Date.now();if(ms<=0){$('cd').textContent='';return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);$('cd').textContent=d+' days '+h+' hrs left to lock your price.'};
-tick();setInterval(tick,60000);
+// countdown and offer copy
+{
+  const p3=PLOTS[0],p5=PLOTS[1];
+  $('from').innerHTML=OFFER?`<span>300 sqm, special offer<b>${N(p3.offer)}</b></span><span>500 sqm, special offer<b>${N(p5.offer)}</b></span>`:`<span>300 sqm<b>${N(p3.list)}</b></span><span>500 sqm<b>${N(p5.list)}</b></span>`;
+  $('offerp').textContent=`On 21 December the 500 sqm plot goes to ${N(p5.list)} and the 300 sqm plot to ${N(p3.list)}.`;
+  if(!OFFER){$('offer').style.display='none';$('urgent').style.display='none'}
+  const tick=()=>{const ms=new Date(CFG.offerEnds)-Date.now();if(ms<=0){$('cd').textContent='';$('cdbig').innerHTML='';return}
+    const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sc=Math.floor(ms%6e4/1e3);
+    $('cd').textContent=d+' days '+h+' hrs left at offer prices.';
+    $('cdbig').innerHTML=[[d,'days'],[h,'hours'],[m,'mins'],[sc,'secs']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};
+  tick();if(OFFER)setInterval(tick,1000);
+}
 
 // season diorama
 {
@@ -487,52 +534,69 @@ tick();setInterval(tick,60000);
 }
 
 // calculator
-let st={plot:'p500',qty:1,yrs:5,sc:'base',farm:true,svy:false};
-try{Object.assign(st,JSON.parse(localStorage.getItem('bh-calc2')||'{}'))}catch(e){}
+let st={plot:'p500',qty:1,yrs:CFG.calc.yrs,appr:CFG.calc.appr,farmr:CFG.calc.farm,farm:true,svy:false,inf:CFG.inflation};
+try{const saved=JSON.parse(localStorage.getItem('bh-calc3')||'{}');Object.assign(st,saved)}catch(e){}
+if(!PLOTS.some(p=>p.id===st.plot))st.plot='p500';
 $('plots').innerHTML=PLOTS.map(p=>`<label><input type="radio" name="plot" value="${p.id}"><b>${p.name}</b>${N(p.price)}</label>`).join('');
-const sync=()=>{document.querySelectorAll('[name=plot]').forEach(r=>r.checked=r.value===st.plot);$('qty').value=st.qty;$('yrs').value=st.yrs;$('farm').checked=st.farm;$('svy').checked=st.svy;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.sc))};
-const calc=(sc,yrs)=>{const p=PLOTS.find(x=>x.id===st.plot),q=st.qty,r=CFG.scen[sc];
-  const land=p.price*q,svy=st.svy&&p.sqm<=700?CFG.surveyFee*q:0,cost=land+svy,yearly=st.farm?r.farm*p.sqm*q:0,series=[];
-  for(let y=1;y<=yrs;y++)series.push({val:land*(1+r.appr)**y,inc:yearly*Math.max(0,y-1)});
-  const last=series[yrs-1],gain=last.val-cost+last.inc,roi=gain/cost;
-  return{p,land,svy,cost,yearly,series,val:last.val,inc:last.inc,total:last.val+last.inc,gain,roi,ann:(1+roi)**(1/yrs)-1}};
+$('chips').innerHTML=CFG.calc.presets.map(([n,v])=>`<button type="button" data-a="${v}">${n} ${P(v)}</button>`).join('');
+$('infsrc').textContent=CFG.inflationSource+'. Change it to test your own view.';
+const pct=v=>(Math.round(v*1000)/10).toString().replace(/\.0$/,'')+'%';
+const sync=()=>{document.querySelectorAll('[name=plot]').forEach(r=>r.checked=r.value===st.plot);$('qty').value=st.qty;$('yrs').value=st.yrs;$('appr').value=Math.round(st.appr*100);$('farmr').value=st.farmr*100;$('farm').checked=st.farm;$('farmr').disabled=!st.farm;$('svy').checked=st.svy;if(document.activeElement!==$('inf'))$('inf').value=+(st.inf*100).toFixed(2);
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.a-st.appr)<1e-9))};
+const calc=()=>{const p=PLOTS.find(x=>x.id===st.plot),q=st.qty,yrs=st.yrs;
+  const land=p.price*q,svy=st.svy&&p.sqm<=700?CFG.surveyFee*q:0,cost=land+svy,yearly=st.farm?land*st.farmr:0,series=[];
+  for(let y=1;y<=yrs;y++)series.push({val:land*(1+st.appr)**y,inc:yearly*Math.max(0,y-1),col:cost*(1+st.inf)**y});
+  const last=series[yrs-1],total=last.val+last.inc,gain=total-cost,roi=gain/cost,defl=(1+st.inf)**yrs;
+  return{p,q,land,svy,cost,yearly,series,val:last.val,inc:last.inc,total,gain,roi,ann:(1+roi)**(1/yrs)-1,realPlot:total/defl,realCash:cost/defl,listVal:p.list*q}};
 let cur=null;
 const drawChart=()=>{
   const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!cur||!W)return;
-  const c=cur,n=c.series.length,L=W>420?74:8,R=8,T=58,B=30,base=H-B,slot=(W-L-R)/n;
-  const max=Math.max(...c.series.map(x=>x.val+x.inc)),y=v=>base-(v/max)*(base-T);
-  const tw=Math.max(8,Math.min(24,slot*.3)),cs=Math.min(1.1,slot/80);
+  const c=cur,n=c.series.length,L=W>420?74:8,R=W>420?84:8,T=58,B=30,base=H-B,slot=(W-L-R)/n;
+  const max=Math.max(...c.series.map(x=>Math.max(x.val+x.inc,x.col))),y=v=>base-(v/max)*(base-T);
+  const tw=Math.max(6,Math.min(24,slot*.3)),cs=Math.min(1.1,slot/80);
   let g=`<rect x="0" y="${base}" width="${W}" height="${B}" fill="#8a5e31" opacity=".22"/><line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#8a5e31" stroke-width="2"/>`;
   c.series.forEach((d,i)=>{const x=L+slot*(i+.5),yl=y(c.land),yv=y(d.val),yi=y(d.val+d.inc);
-    g+=`<rect x="${x-tw/2}" y="${yl}" width="${tw}" height="${base-yl}" fill="#cdbfa4" rx="3"/><rect x="${x-tw/2}" y="${yv}" width="${tw}" height="${yl-yv+3}" fill="#027E41" rx="3"/>`;
+    g+=`<rect x="${x-tw/2}" y="${yl}" width="${tw}" height="${base-yl}" fill="#cdbfa4" rx="3"/><rect x="${x-tw/2}" y="${yv}" width="${tw}" height="${Math.max(0,yl-yv)+3}" fill="#027E41" rx="3"/>`;
     if(d.inc>0)g+=`<rect x="${x-tw/2-2}" y="${yi}" width="${tw+4}" height="${Math.max(3,yv-yi)}" fill="#F2C811" rx="${Math.min(8,tw/2)}"/>`;
     g+=`<use href="#pl" transform="translate(${x} ${yi+2}) scale(${cs.toFixed(2)})"/>`;
-    if(n<=6||i%2===n%2||i===n-1)g+=`<text x="${x}" y="${base+20}" text-anchor="middle">Y${i+1}</text>`});
+    const every=n>10?3:n>6?2:1;if((n-1-i)%every===0)g+=`<text x="${x}" y="${base+20}" text-anchor="middle">Y${i+1}</text>`});
+  const pts=[[L,y(c.cost)],...c.series.map((d,i)=>[L+slot*(i+.5),y(d.col)])];
+  g+=`<polyline points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#b54708" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>`;
+  const le=pts[pts.length-1];if(R>8)g+=`<text x="${le[0]+8}" y="${le[1]+4}" style="fill:#b54708;font-weight:800">Cost of</text><text x="${le[0]+8}" y="${le[1]+20}" style="fill:#b54708;font-weight:800">living</text>`;
   const lx=L+slot*(n-.5),lt=y(c.total)-cs*76-8;
   g+=`<text class="hi" x="${Math.min(lx+tw,W-4)}" y="${Math.max(16,lt)}" text-anchor="end">${S(c.total)}</text>`;
   g+=`<line x1="0" x2="${W}" y1="${y(c.cost)}" y2="${y(c.cost)}" stroke="#13592D" stroke-width="1.5" stroke-dasharray="5 5"/>${L>8?`<text x="0" y="${y(c.cost)-22}">You paid</text><text x="0" y="${y(c.cost)-6}" class="hi" style="font-size:14px">${S(c.cost)}</text>`:''}`;
   s.innerHTML=g};
 const render=()=>{
-  try{localStorage.setItem('bh-calc2',JSON.stringify(st))}catch(e){}
-  cur=calc(st.sc,st.yrs);const c=cur,p=c.p;
-  $('yv').textContent=st.yrs+(st.yrs>1?' years':' year');$('qlbl').textContent='How many '+p.unit;
-  $('rl').textContent=`After ${st.yrs} ${st.yrs>1?'years':'year'}, ${CFG.scen[st.sc].name.toLowerCase()} scenario`;
+  try{localStorage.setItem('bh-calc3',JSON.stringify(st))}catch(e){}
+  cur=calc();const c=cur,p=c.p,yl=st.yrs+(st.yrs>1?' years':' year');
+  $('yv').textContent=yl;$('ty').textContent=yl;$('av').textContent=pct(st.appr);$('fv').textContent=st.farm?pct(st.farmr):'Not joined';$('qlbl').textContent='How many '+p.unit;
+  $('rl').textContent=`Land value plus harvest income after ${yl}`;
   $('tv').textContent=N(c.total);$('mv').textContent=N(c.total)+' · +'+P(c.roi);
-  $('roi').textContent='+'+P(c.roi);$('ann').textContent='about '+P(c.ann)+' a year';
-  $('kv').innerHTML=[['You pay',N(c.cost)+(c.svy?' incl. survey':'')],['Land value growth',N(c.val-c.land)+' ('+P(CFG.scen[st.sc].appr)+'/yr)'],['Harvest income a year, from year 2',st.farm?N(c.yearly):'Not joined'],['Harvest income collected',N(c.inc)]].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')+`<dt class="tot">Total gain</dt><dd class="tot">${N(c.gain)}</dd>`;
-  $('scen').innerHTML=Object.keys(CFG.scen).map(k=>{const x=calc(k,st.yrs);return `<button type="button" data-s="${k}" class="${k===st.sc?'on':''}">${CFG.scen[k].name}<b>${S(x.total)}</b>+${P(x.roi)}</button>`}).join('');
+  $('roi').textContent=(c.roi>=0?'+':'')+P(c.roi);$('ann').textContent='about '+pct(c.ann)+' a year';
+  const rows=[['You pay'+(OFFER?' (special offer)':''),N(c.cost)+(c.svy?' incl. survey':'')]];
+  if(OFFER)rows.push(['List price of the same land from 21 Dec',N(c.listVal)]);
+  rows.push(['Land value after '+yl+' at '+pct(st.appr)+' a year',N(c.val)],['Harvest income a year, from year 2',st.farm?N(c.yearly):'Not joined'],['Harvest income collected',N(c.inc)]);
+  $('kv').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')+`<dt class="tot">Total gain</dt><dd class="tot">${N(c.gain)}</dd>`;
+  const mx=Math.max(c.realPlot,c.cost);
+  $('tb1').style.width=(c.realPlot/mx*100).toFixed(1)+'%';$('tb2').style.width=(c.realCash/mx*100).toFixed(1)+'%';
+  $('tv1').textContent=N(c.realPlot);$('tv2').textContent=N(c.realCash);
+  $('tnote').textContent=`If prices keep rising by ${+(st.inf*100).toFixed(2)}% a year, ${N(c.cost)} kept as cash will buy what ${N(c.realCash)} buys today.`;
   drawChart()};
 sync();render();watch($('chart'),drawChart);
-$('plots').addEventListener('change',e=>{st.plot=e.target.value;render()});
+$('plots').addEventListener('change',e=>{st.plot=e.target.value;if($('pi'))$('pi').value=st.plot;render()});
 $('qm').onclick=()=>{st.qty=Math.max(1,st.qty-1);sync();render()};
 $('qp').onclick=()=>{st.qty=Math.min(50,st.qty+1);sync();render()};
 $('qty').oninput=e=>{const v=parseInt(e.target.value,10);if(v>=1&&v<=50){st.qty=v;render()}};
 $('qty').onblur=()=>sync();
 $('yrs').oninput=e=>{st.yrs=+e.target.value;render()};
-const pickSc=e=>{const b=e.target.closest('button');if(!b)return;st.sc=b.dataset.s;sync();render()};
-$('seg').onclick=pickSc;$('scen').onclick=pickSc;
-$('farm').onchange=e=>{st.farm=e.target.checked;render()};
+$('appr').oninput=e=>{st.appr=+e.target.value/100;sync();render()};
+$('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.appr=+b.dataset.a;sync();render()};
+$('farmr').oninput=e=>{st.farmr=+e.target.value/100;render()};
+$('farm').onchange=e=>{st.farm=e.target.checked;sync();render()};
 $('svy').onchange=e=>{st.svy=e.target.checked;render()};
+$('inf').oninput=e=>{const v=parseFloat(e.target.value);if(v>=0&&v<=60){st.inf=v/100;render()}};
+$('inf').onblur=()=>sync();
 
 // plan pricing
 const drawPlan=()=>{
@@ -553,8 +617,9 @@ watch($('planbox'),drawPlan);drawPlan();
 const reserve=id=>{$('pi').value=id;$('book').scrollIntoView({behavior:'smooth'})};
 $('plan').addEventListener('click',e=>{const l=e.target.closest('.lot');if(l)reserve(l.dataset.p)});
 $('plan').addEventListener('keydown',e=>{const l=e.target.closest('.lot');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();reserve(l.dataset.p)}});
-$('tiers').innerHTML=PLOTS.map(p=>`<div class="tier${p.pop?' pop':''}"><span class="sz">${p.tag.toUpperCase()}</span><div class="pill"><span>${p.name}</span><b>${N(p.price)}</b></div><span class="sv">${p.save?'Save '+N(p.save)+' vs single plots':''}</span><p>${p.line}</p><a class="btn ${p.pop?'b-green':'b-ghost'}" href="#book" data-p="${p.id}">Reserve ${p.name}</a></div>`).join('');
+$('tiers').innerHTML=PLOTS.map(p=>`<div class="tier${p.pop?' pop':''}"><span class="sz">${p.tag.toUpperCase()}${OFFER?' · SPECIAL OFFER':''}</span><div class="pill"><span>${p.name}</span><b>${N(p.price)}</b></div>${OFFER?`<span class="nx">From 21 Dec: <b>${N(p.list)}</b></span><span class="sv">You keep ${N(p.list-p.offer)}</span>`:`<span class="sv">${p.save?'Save '+N(p.plots*PLOTS[1].list-p.list)+' vs single plots':''}</span>`}${OFFER&&p.save?`<span class="nx">Bulk: ${N(p.save)} less than ${p.plots} single plots</span>`:''}<p>${p.line}</p><a class="btn ${p.pop?'b-green':'b-ghost'}" href="#book" data-p="${p.id}">Reserve ${p.name}</a></div>`).join('');
 $('pi').innerHTML=PLOTS.map(p=>`<option value="${p.id}">${p.name} · ${N(p.price)}</option>`).join('')+'<option value="unsure">Not sure yet</option>';
+$('pi').value=st.plot;
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a)$('pi').value=a.dataset.p;if(e.target.closest('#sendp'))$('pi').value=st.plot});
 
 // lead form
@@ -563,8 +628,8 @@ $('lead').addEventListener('submit',e=>{
   if(!v('fn')||!v('ln')||v('ph').replace(/\D/g,'').length<10){$('er').textContent='Please add your first name, last name and a valid phone number.';return}
   if(v('em')&&!/^\S+@\S+\.\S+$/.test(v('em'))){$('er').textContent='Please check your email address.';return}
   $('er').textContent='';
-  const c=calc(st.sc,st.yrs),plot=$('pi').selectedOptions[0].textContent;
-  const desc=`Interested in: ${plot}\nInspection date: ${v('ins')||'not set'}\nBased in: ${v('loc')}\nReferral code: ${v('ref')||'none'}\nCalculator: ${st.qty} x ${c.p.name}, ${st.yrs} yrs, ${CFG.scen[st.sc].name}, farming ${st.farm?'yes':'no'}: projected ${N(c.total)} (+${P(c.roi)})\nMessage: ${v('msg')||'-'}`;
+  const c=calc(),plot=$('pi').selectedOptions[0].textContent;
+  const desc=`Interested in: ${plot}\nInspection date: ${v('ins')||'not set'}\nBased in: ${v('loc')}\nReferral code: ${v('ref')||'none'}\nCalculator: ${st.qty} x ${c.p.name} at ${N(c.p.price)}, ${st.yrs} yrs, land growth ${pct(st.appr)}/yr, harvest ${st.farm?pct(st.farmr)+'/yr':'not joined'}: projected ${N(c.total)} (+${P(c.roi)})\nMessage: ${v('msg')||'-'}`;
   const z=CFG.zoho,btn=$('lead').querySelector('button[type=submit]');
   // WhatsApp backup: used when Zoho isn't configured, or when the browser never leaves the page (submission blocked)
   const fallback=()=>{
@@ -572,7 +637,7 @@ $('lead').addEventListener('submit',e=>{
     const wa='https://wa.me/'+CFG.phone+'?text='+encodeURIComponent(`Hello Uvest, I'm ${v('fn')} ${v('ln')} (${v('ph')}). I'd like to reserve at Banana Highland.\n${desc}`);
     const d=$('done');d.innerHTML='';
     const h=document.createElement('h3');h.textContent='Almost done, '+v('fn')+'.';
-    const p=document.createElement('p');p.textContent='Tap below to send your details to our team on WhatsApp, or call 0810 038 5559. Pre-launch prices hold until 31 December.';
+    const p=document.createElement('p');p.textContent='Tap below to send your details to our team on WhatsApp, or call 0810 038 5559. Offer prices hold until 20 December.';
     const a=document.createElement('a');a.className='btn b-lime';a.href=wa;a.target='_blank';a.rel='noopener';a.style.marginTop='16px';a.textContent='Send on WhatsApp';
     d.append(h,p,a);d.classList.add('show');$('lead').style.display='none'};
   if(z.xnQsjsdp&&z.xmIwtLD){try{

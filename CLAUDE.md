@@ -27,13 +27,15 @@ Keep it a dependency-free static page unless asked otherwise. Fonts come from Go
 
 ## The SETTINGS block (top of the main script)
 
-`CFG` and `PLOTS` hold every editable business value: deadline, calculator scenario rates, survey fee, Zoho keys, plot sizes and prices. **Never hard-code these anywhere else.** Derive everything from these objects.
+`CFG` and `PLOTS` hold every editable business value: offer end date, calculator starting values, inflation, survey fee, Zoho keys, plot sizes and prices. **Never hard-code these anywhere else.** Derive everything from these objects. (The only exception is the `<meta>` description and Open Graph text in `<head>`, which can't run script: update them by hand when prices change.)
 
-Current values:
-- Pre-launch prices: 300 sqm ₦850,000 · 500 sqm ₦1,350,000 · 1 acre ₦7,500,000 (6 × 500 sqm) · 1 hectare ₦19,000,000 (15 × 500 sqm)
-- Deadline: 31 Dec 2026 23:59 WAT
+Current values (December 2026 campaign):
+- **Special offer until 20 Dec 2026, 23:59 WAT** (`CFG.offerEnds`): 300 sqm ₦1,620,000 · 500 sqm ₦2,000,000
+- **List prices from 21 Dec 2026** (`list`): 300 sqm ₦2,835,000 · 500 sqm ₦3,500,000. After `offerEnds` the page switches to list prices by itself and hides the countdown.
+- **Bulk** sizes are priced from the 500 sqm plot: plots × 500 sqm price × (1 − `disc`), rounded to ₦50,000. 1 acre (6 plots, 5% off) ₦11,400,000 offer / ₦19,950,000 list; 1 hectare (15 plots, 7.5% off) ₦27,750,000 offer / ₦48,550,000 list. The discounts are a recommendation pending Finance (see open items).
 - Survey fee: ₦450,000 per 300–700 sqm plot. The development fee is communicated when development starts.
-- Calculator scenarios (**placeholders, awaiting Finance**): land growth 8% / 15% / 25% per year; net harvest profit ₦60 / ₦140 / ₦240 per sqm per year, paid from year 2
+- Calculator starting values (buyers can move every one): land growth 15% a year (presets 8% / 15% / 25%, slider 0–40%), harvest income 5% a year of the price paid from year 2 (slider 0–20%, **placeholder, awaiting Finance**), holding 5 years (1–15)
+- Inflation: 14.06%, NBS headline inflation for October 2026 (`CFG.inflation`). Update it monthly when NBS publishes. The chart's "cost of living" line and the "in today's money" comparison use it; the page shows the inflation effect and never claims the plot "beats inflation" or is an investment.
 
 ## Hard rules
 
@@ -72,12 +74,14 @@ The `xnQsjsdp` / `xmIwtLD` keys are public form identifiers, so committing them 
 Before every merge:
 1. Serve locally and check widths of 1280px, 720px and 390px. There must be no horizontal scroll, and every image must load.
 2. Test the lead form **without creating real CRM records**: intercept the POST to `crm.zoho.com/**` with Playwright, check the fields above are present, then abort the request.
-3. Check the calculator against a hand-worked case. Base scenario, 1 × 500 sqm, 5 years, farming on: land value ₦2,715,332 + harvest income ₦280,000 = **₦2,995,332** (+122%).
+3. Check the calculator against a hand-worked case. 1 × 500 sqm at the ₦2,000,000 offer, 15% growth, 5% harvest, 5 years, farming on: land value ₦4,022,714 + harvest income ₦400,000 = **₦4,422,714** (+121%). In today's money at 14.06% inflation: plot ₦2,290,984 vs the same ₦2,000,000 kept as cash ₦1,036,008.
 4. Check that light and dark themes both read well.
 
 ## Open items
 
-- [ ] Finance to confirm the calculator scenario rates; replace the placeholders in `CFG.scen`
+- [ ] Finance to confirm the calculator starting values (land growth and harvest income %) in `CFG.calc`
+- [ ] Finance (Lola) to approve the bulk discounts (acre 5%, hectare 7.5%) against the internal pricing model before they're promoted
+- [ ] Update `CFG.inflation` when NBS publishes November 2026 inflation (mid-December)
 - [ ] Securities counsel sign-off on public farming-return figures (CIS gate) before any paid promotion
 - [ ] Confirm the hero sales claims ("12 plots gone before pre-launch", "7 sold in the first 48 hours") are still current
 - [ ] Add a "Banana Highland Website" option to Zoho's Lead Source picklist, then send `Lead Source` from the form
