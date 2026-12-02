@@ -143,6 +143,7 @@ input[type=range]{width:100%;accent-color:#027E41;height:44px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:600 13px "Nunito Sans",sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:4px}
 .fig .hi{font:900 16px "Nunito Sans",sans-serif;fill:var(--ink)}
+[hidden]{display:none!important}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .kv{display:grid;grid-template-columns:1fr auto;gap:6px 0;margin:18px 0 0;font-size:16px}
@@ -234,6 +235,7 @@ input[type=range].off{opacity:.4}
 .adv summary::after{content:'+';margin-left:8px;font-size:20px}
 .adv[open] summary::after{content:'–'}
 .today{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.day1{margin:4px 0 0;padding:10px 12px;border-radius:12px;background:var(--tint);border-left:5px solid #7FC241;font-size:15px;font-weight:700}
 .today h3{font-size:19px;font-weight:900;margin-bottom:10px}
 .tbar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:12px;font-size:15px}
 .tbar span strong{display:block;font-weight:800}
@@ -382,13 +384,14 @@ footer p{flex:1;min-width:16em;max-width:110ch}
           <div class="roi"><b id="roi"></b><span id="ann"></span></div>
         </div>
         <div class="fig"><svg id="chart" role="img" aria-label="Year by year value, drawn as plantain plants, against the cost of living"></svg></div>
-        <div class="legend"><span><i style="background:#cdbfa4"></i>What you paid</span><span><i style="background:#027E41"></i>Land value growth</span><span><i style="background:#F2C811"></i>Harvest income collected</span><span><i style="background:none;border-top:3px dashed #b54708;height:0;vertical-align:4px"></i>Cost of living</span></div>
+        <div class="legend"><span><i style="background:#cdbfa4"></i>What you paid</span><span><i style="background:#027E41"></i>Land value growth</span><span><i style="background:#F2C811"></i>Harvest income collected</span><span><i style="background:none;border-top:3px dashed #b54708;height:0;vertical-align:4px"></i>Cost of living</span><span id="lg21"><i style="background:none;border-top:3px dotted #7FC241;height:0;vertical-align:4px"></i>Same land from 21 Dec</span></div>
         <dl class="kv" id="kv"></dl>
         <div class="today"><h3>Where your <span id="tamt"></span> could be in <span id="ty">5 years</span></h3>
           <p class="note" style="margin:0 0 12px">Prices in Nigeria rise every year. Here is the same money three ways.</p>
           <div class="tbar"><span><strong>1. Kept as cash</strong><small id="ts2"></small></span><div><i id="tb2" class="cash"></i></div><b id="tv2"></b></div>
           <div class="tbar"><span><strong>2. Cost of the same things then</strong><small id="ts3"></small></span><div><i id="tb3" class="keep"></i></div><b id="tv3"></b></div>
           <div class="tbar"><span><strong>3. In a Banana Highland plot</strong><small id="ts1"></small></span><div><i id="tb1"></i></div><b id="tv1"></b></div>
+          <p class="day1" id="tday" hidden></p>
           <p class="note" id="tnote" style="margin-top:6px"></p></div>
         <a class="btn b-green" href="#book" id="sendp" style="width:100%;margin-top:16px">Lock in the offer price, book an inspection</a>
         <p class="note">An illustration, not a promise. Land prices can rise more slowly or fall, and harvest income varies with each harvest and the market. Farming terms are in the participation agreement.</p>
@@ -648,7 +651,7 @@ let cur=null;
 const drawChart=()=>{
   const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!cur||!W)return;
   const c=cur,n=c.series.length,L=W>420?74:8,R=W>420?84:8,T=58,B=30,base=H-B,slot=(W-L-R)/n;
-  const max=Math.max(...c.series.map(x=>Math.max(x.val+x.inc,x.col))),y=v=>base-(v/max)*(base-T);
+  const max=Math.max(...c.series.map(x=>Math.max(x.val+x.inc,x.col)),OFFER?c.listVal:0),y=v=>base-(v/max)*(base-T);
   const tw=Math.max(6,Math.min(24,slot*.3)),cs=Math.min(1.1,slot/80);
   let g=`<rect x="0" y="${base}" width="${W}" height="${B}" fill="#8a5e31" opacity=".22"/><line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#8a5e31" stroke-width="2"/>`;
   c.series.forEach((d,i)=>{const x=L+slot*(i+.5),yl=y(c.land),yv=y(d.val),yi=y(d.val+d.inc);
@@ -662,6 +665,7 @@ const drawChart=()=>{
   const lx=L+slot*(n-.5),lt=y(c.total)-cs*76-8;
   g+=`<text class="hi" x="${Math.min(lx+tw,W-4)}" y="${Math.max(16,lt)}" text-anchor="end">${S(c.total)}</text>`;
   g+=`<line x1="0" x2="${W}" y1="${y(c.cost)}" y2="${y(c.cost)}" stroke="#13592D" stroke-width="1.5" stroke-dasharray="5 5"/>${L>8?`<text x="0" y="${y(c.cost)-22}">You paid</text><text x="0" y="${y(c.cost)-6}" class="hi" style="font-size:14px">${S(c.cost)}</text>`:''}`;
+  if(OFFER){const yd=y(c.listVal);g+=`<line x1="0" x2="${W}" y1="${yd}" y2="${yd}" stroke="#7FC241" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/>${L>8?`<text x="0" y="${yd-22}" style="fill:#3f7d1c;font-weight:800">From 21 Dec</text><text x="0" y="${yd-6}" class="hi" style="font-size:14px;fill:#3f7d1c">${S(c.listVal)}</text>`:''}`}
   s.innerHTML=g};
 const render=()=>{
   try{localStorage.setItem('bh-calc3',JSON.stringify(st))}catch(e){}
@@ -671,13 +675,14 @@ const render=()=>{
   $('tv').textContent=N(c.total);$('mv').textContent=N(c.total)+' · +'+P(c.roi);
   $('roi').textContent=(c.roi>=0?'+':'')+P(c.roi);$('ann').textContent='about '+pct(c.ann)+' a year';
   const rows=[['You pay today',N(c.cost)+(c.svy?' incl. survey':'')]];
-  if(OFFER)rows.push(['Same land from 21 Dec',N(c.listVal)]);
+  if(OFFER)rows.push(['Same land from 21 Dec',N(c.listVal)],['Your gain on 21 Dec','+'+N(c.listVal-c.land)]);
   rows.push(['Your land in '+yl,N(c.val)],['Harvest income',!st.farm?'Not joined':c.inc>0?N(c.inc):'Starts in year 2']);
   $('kv').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')+`<dt class="tot">You gain</dt><dd class="tot">${N(c.gain)}</dd>`;
   const mx=Math.max(c.total,c.keepUp,c.cost);
   [['tb2','tv2',c.cost],['tb3','tv3',c.keepUp],['tb1','tv1',c.total]].forEach(([b,v,x])=>{$(b).style.width=(x/mx*100).toFixed(1)+'%';$(v).textContent=N(x)});
   const ip=+(st.inf*100).toFixed(2)+'%';
   $('tamt').textContent=N(c.cost);
+  $('tday').hidden=!OFFER;$('lg21').hidden=!OFFER;if(OFFER)$('tday').textContent=`Day one: from 21 Dec the same land costs ${N(c.listVal)}. That's +${N(c.listVal-c.land)} on what you paid for it.`;
   $('ts2').textContent=`Still ${N(c.cost)}, but it will only buy what ${N(c.realCash)} buys today`;
   $('ts3').textContent=`What ${N(c.cost)} of shopping today will cost then (prices up ${ip} a year)`;
   $('ts1').textContent=!st.farm?'Land value (farming not joined)':c.inc>0?`Land value ${N(c.val)} + harvest income ${N(c.inc)}`:'Land value (harvest income starts in year 2)';
