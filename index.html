@@ -74,6 +74,9 @@ nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 93%,
 .proof{background:var(--g3);color:#0b2a17}
 .proof .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:center;padding:14px 16px;font-weight:600;font-size:16px}
 .proof b{font-family:"Caveat Brush",cursive;font-weight:400;font-size:28px;color:var(--g2);margin-right:4px}
+.pcd{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:800}
+.pcd i{font-style:normal;display:inline-flex;align-items:baseline;gap:2px;background:var(--g2);color:#fff;border-radius:10px;padding:4px 9px;font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
+.pcd i small{font-size:13px;font-weight:700;color:#cfe8bf}
 /* season story */
 .story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:32px}
 .stick{position:sticky;top:84px;align-self:start;background:var(--tint);border-radius:28px;padding:16px}
@@ -280,7 +283,7 @@ footer p{flex:1;min-width:16em;max-width:110ch}
     <div class="from" id="from"><span>300 sqm, special offer<b>₦1,620,000</b></span><span>500 sqm, special offer<b>₦2,000,000</b></span></div>
   </div></div>
 </header>
-<div class="proof"><div class="wrap"><span><b>12 plots</b> gone before pre-launch</span><span><b>7 sold</b> in the first 48 hours</span><span><b>25 mins</b> to Gateway Agro-Cargo Airport</span></div></div>
+<div class="proof"><div class="wrap"><span class="pcd" id="pcd">Offer prices end in <span id="pcdv"></span></span><span><b>12 plots</b> gone before pre-launch</span><span><b>7 sold</b> in the first 48 hours</span></div></div>
 
 <section class="band" id="seasons">
   <div class="wrap">
@@ -495,10 +498,11 @@ const watch=(el,fn)=>{const o=new ResizeObserver(fn);o.observe(el);return o};
   const p3=PLOTS[0],p5=PLOTS[1];
   $('from').innerHTML=OFFER?`<span>300 sqm, special offer<b>${N(p3.offer)}</b></span><span>500 sqm, special offer<b>${N(p5.offer)}</b></span>`:`<span>300 sqm<b>${N(p3.list)}</b></span><span>500 sqm<b>${N(p5.list)}</b></span>`;
   $('offerp').textContent=`On 21 December the 500 sqm plot goes to ${N(p5.list)} and the 300 sqm plot to ${N(p3.list)}.`;
-  if(!OFFER){$('offer').style.display='none';$('urgent').style.display='none'}
-  const tick=()=>{const ms=new Date(CFG.offerEnds)-Date.now();if(ms<=0){$('cd').textContent='';$('cdbig').innerHTML='';return}
+  if(!OFFER){$('offer').style.display='none';$('urgent').style.display='none';$('pcd').style.display='none'}
+  const tick=()=>{const ms=new Date(CFG.offerEnds)-Date.now();if(ms<=0){$('cd').textContent='';$('cdbig').innerHTML='';$('pcd').style.display='none';return}
     const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sc=Math.floor(ms%6e4/1e3);
     $('cd').textContent=d+' days '+h+' hrs left at offer prices.';
+    $('pcdv').innerHTML=[[d,'d'],[h,'h'],[m,'m'],[sc,'s']].map(([v,l])=>`<i>${String(v).padStart(2,'0')}<small>${l}</small></i>`).join('');
     $('cdbig').innerHTML=[[d,'days'],[h,'hours'],[m,'mins'],[sc,'secs']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};
   tick();if(OFFER)setInterval(tick,1000);
 }
