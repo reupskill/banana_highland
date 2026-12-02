@@ -200,6 +200,21 @@ input[type=range]:disabled{opacity:.35}
 .ticker.on{transform:none}
 .ticker b{font-weight:900}
 @media(max-width:900px){.ticker{bottom:84px}}
+.lock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.lock div{background:#ffffff14;border:1px solid #ffffff2e;border-radius:16px;padding:12px 14px}
+.lock span{display:block;font-size:14px;color:#d6ecc8}
+.lock b{display:block;font-size:26px;font-weight:900;color:#fff;line-height:1.15;white-space:nowrap}
+.lock em{display:block;font-style:normal;font-size:14px;font-weight:800;color:var(--g3)}
+.next{list-style:none;counter-reset:n;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.next li{counter-increment:n;position:relative;padding-left:46px;color:#d6ecc8;font-size:16px}
+.next li::before{content:counter(n);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--g3);color:#0b2a17;font-weight:900;display:grid;place-items:center}
+.next b{display:block;color:#fff;font-size:17px}
+.reach{display:grid;gap:8px;margin-top:22px}
+.reach.r2{grid-template-columns:auto auto minmax(0,1fr);gap:16px 24px}
+@media(max-width:600px){.reach.r2{grid-template-columns:minmax(0,1fr)}}
+.reach a,.reach div{display:block;text-decoration:none;color:#fff;border-top:1px solid #ffffff2e;padding-top:8px}
+.reach span{display:block;font-size:13px;color:#d6ecc8;font-weight:700}
+.reach b{font-size:17px}
 .adv{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
 .adv summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--acc);list-style:none}
 .adv summary::after{content:'+';margin-left:8px;font-size:20px}
@@ -210,6 +225,7 @@ input[type=range]:disabled{opacity:.35}
 .tbar div{height:18px;background:var(--tint);border-radius:9px;overflow:hidden}
 .tbar i{display:block;height:100%;border-radius:9px;background:var(--g1);transition:width .4s}
 .tbar i.cash{background:#b54708}
+.tbar i.keep{background:repeating-linear-gradient(90deg,#b54708 0 8px,#f1c9a8 8px 14px)}
 .tbar b{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
 /* people, trust, faq, form */
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
@@ -227,6 +243,7 @@ input[type=range]:disabled{opacity:.35}
 .proj div{border:1px solid #ffffff33;border-radius:16px;padding:14px;font-size:15px;color:#d6ecc8}
 .proj b{display:block;color:#fff;font-size:17px}
 .faq-side{position:sticky;top:90px}
+#faq .two{align-items:start}
 .faq-photo{margin:20px 0 0;border-radius:20px;overflow:hidden;position:relative}
 .faq-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
 .faq-photo figcaption{position:absolute;left:12px;bottom:12px;background:#13592Dd9;color:#fff;font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px}
@@ -351,9 +368,10 @@ footer p{flex:1;min-width:16em;max-width:110ch}
         <div class="fig"><svg id="chart" role="img" aria-label="Year by year value, drawn as plantain plants, against the cost of living"></svg></div>
         <div class="legend"><span><i style="background:#cdbfa4"></i>What you paid</span><span><i style="background:#027E41"></i>Land value growth</span><span><i style="background:#F2C811"></i>Harvest income collected</span><span><i style="background:none;border-top:3px dashed #b54708;height:0;vertical-align:4px"></i>Cost of living</span></div>
         <dl class="kv" id="kv"></dl>
-        <div class="today"><h3>What that's worth in today's money, after <span id="ty">5 years</span></h3>
-          <div class="tbar"><span>Your plot and harvest</span><div><i id="tb1"></i></div><b id="tv1"></b></div>
-          <div class="tbar"><span>The same naira kept as cash</span><div><i id="tb2" class="cash"></i></div><b id="tv2"></b></div>
+        <div class="today"><h3>Your money after <span id="ty">5 years</span>, side by side</h3>
+          <div class="tbar"><span>Kept as cash</span><div><i id="tb2" class="cash"></i></div><b id="tv2"></b></div>
+          <div class="tbar"><span>Needed just to keep up with prices</span><div><i id="tb3" class="keep"></i></div><b id="tv3"></b></div>
+          <div class="tbar"><span>In Banana Highland</span><div><i id="tb1"></i></div><b id="tv1"></b></div>
           <p class="note" id="tnote" style="margin-top:6px"></p></div>
         <a class="btn b-green" href="#book" id="sendp" style="width:100%;margin-top:16px">Lock in the offer price, book an inspection</a>
         <p class="note">An illustration, not a promise. Land prices can rise more slowly or fall, and harvest income varies with each harvest and the market. Farming terms are in the participation agreement.</p>
@@ -440,6 +458,11 @@ footer p{flex:1;min-width:16em;max-width:110ch}
       <details><summary>Do I pay yearly farming fees?</summary><p>No. Running costs, the management fee and a reserve come out of harvest revenue, and every cost is shown in an audited profit and loss statement each cycle. We will never bill you for farming.</p></details>
       <details><summary>Can I opt out, or sell my land?</summary><p>Yes. Farming is agreed per cycle: give written notice before the next planting season (you can't cancel mid-cycle). You hold the title, so you're free to sell, subject to standard estate guidelines.</p></details>
       <details><summary>Can I bring my own farmers?</summary><p>Yes, if they follow estate rules on access, crop compatibility and no permanent structures. You then handle your own costs and profit and sit outside the shared profit pool.</p></details>
+      <details><summary>How much is a plot, and can I pay in instalments?</summary><p>See the special offer prices above: they hold until 20 December, then rise. Flexible payment plans are available; ask our team for the estate pack.</p></details>
+      <details><summary>Can I build my house on this land?</summary><p>Yes, that is the whole point. Give notice as stated in your agreement and we clear the plot and hand it over. Registered survey is ₦450,000 for plots of 300–700 sqm, and the development fee is communicated when development starts.</p></details>
+      <details><summary>When do I start getting paid, and who pays me?</summary><p>Payouts are made after each farming cycle's accounts are audited; expect the first meaningful payout around 12 to 18 months in. The farm management company pays your bank account directly, with a breakdown of your earnings.</p></details>
+      <details><summary>What happens after the first farming cycle?</summary><p>You choose: renew so farming continues, opt out to hold or manage the land yourself, or start building. You are never forced to renew.</p></details>
+      <details><summary>If I sell my land, what happens to the farming agreement?</summary><p>It either transfers to the new owner or ends, under the terms of the participation agreement and whether the new owner wants to continue next cycle.</p></details>
       <details><summary>Will my details be shared with the farmers?</summary><p>Only if you join the programme and consent in writing, and only what's needed to pay you: name, plot number, phone and bank details. They sign a strict confidentiality agreement.</p></details>
     </div>
   </div>
@@ -449,8 +472,10 @@ footer p{flex:1;min-width:16em;max-width:110ch}
   <div class="wrap two">
     <div>
       <h2>Ready to own Banana Highland? <span class="br">Get in touch!</span></h2>
-      <p class="lead">Tell us what you're interested in. A Banana Highland adviser will call you, send the estate pack and set up your inspection.</p>
-      <div class="contact">Prefer to talk now?<br><b>0810 038 5559</b><br>14B HiTech Estate, Lagos Business School, Eti-Osa, Lekki, Lagos</div>
+      <p class="lead">Tell us what you're interested in, and lock in the special offer before prices rise on 21 December.</p>
+      <div class="lock" id="lock"></div>
+      <ol class="next"><li><b>An adviser calls you</b>to answer your questions and confirm the plot you want.</li><li><b>You get the estate pack</b>with the title documents, payment plans and farming terms.</li><li><b>You visit the land</b>on a day that suits you, then reserve your plot.</li></ol>
+
     </div>
     <div>
       <form id="lead" novalidate>
@@ -467,6 +492,7 @@ footer p{flex:1;min-width:16em;max-width:110ch}
         <button class="btn b-lime full" type="submit">Request my call back</button>
       </form>
       <div class="done" id="done" role="status"></div>
+      <div class="reach r2"><a href="tel:+2348100385559"><span>Call</span><b>0810 038 5559</b></a><a href="https://wa.me/2348100385559" target="_blank" rel="noopener"><span>WhatsApp</span><b>0810 038 5559</b></a><div><span>Office</span><b>14B HiTech Estate, Lagos Business School, Eti-Osa, Lekki, Lagos</b></div></div>
     </div>
   </div>
 </section>
@@ -522,6 +548,7 @@ const watch=(el,fn)=>{const o=new ResizeObserver(fn);o.observe(el);return o};
 {
   const p3=PLOTS[0],p5=PLOTS[1];
   $('from').innerHTML=OFFER?[p3,p5].map(p=>`<span>${p.name}, special offer<b>${N(p.offer)}</b><em>Rises to ${N(p.list)} on 21 Dec (+${N(p.list-p.offer)})</em></span>`).join(''):`<span>300 sqm<b>${N(p3.list)}</b></span><span>500 sqm<b>${N(p5.list)}</b></span>`;
+  $('lock').innerHTML=[p3,p5].map(p=>`<div><span>${p.name}</span><b>${N(p.price)}</b>${OFFER?`<em>${N(p.list)} from 21 Dec</em>`:''}</div>`).join('');
   $('offerp').textContent=`On 21 December the 500 sqm plot goes to ${N(p5.list)} and the 300 sqm plot to ${N(p3.list)}.`;
   if(!OFFER){$('offer').style.display='none';$('urgent').style.display='none';$('pcd').style.display='none'}
   const tick=()=>{const ms=new Date(CFG.offerEnds)-Date.now();if(ms<=0){$('cd').textContent='';$('cdbig').innerHTML='';$('pcd').style.display='none';return}
@@ -576,7 +603,7 @@ const calc=()=>{const p=PLOTS.find(x=>x.id===st.plot),q=st.qty,yrs=st.yrs;
   const land=p.price*q,svy=st.svy&&p.sqm<=700?CFG.surveyFee*q:0,cost=land+svy,yearly=st.farm?land*st.farmr:0,series=[];
   for(let y=1;y<=yrs;y++)series.push({val:land*(1+st.appr)**y,inc:yearly*Math.max(0,y-1),col:cost*(1+st.inf)**y});
   const last=series[yrs-1],total=last.val+last.inc,gain=total-cost,roi=gain/cost,defl=(1+st.inf)**yrs;
-  return{p,q,land,svy,cost,yearly,series,val:last.val,inc:last.inc,total,gain,roi,ann:(1+roi)**(1/yrs)-1,realPlot:total/defl,realCash:cost/defl,listVal:p.list*q}};
+  return{p,q,land,svy,cost,yearly,series,val:last.val,inc:last.inc,total,gain,roi,ann:(1+roi)**(1/yrs)-1,realPlot:total/defl,realCash:cost/defl,keepUp:cost*defl,listVal:p.list*q}};
 let cur=null;
 const drawChart=()=>{
   const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!cur||!W)return;
@@ -607,10 +634,9 @@ const render=()=>{
   if(OFFER)rows.push(['Same land from 21 Dec',N(c.listVal)]);
   rows.push(['Your land in '+yl,N(c.val)],['Harvest income',st.farm?N(c.inc):'Not joined']);
   $('kv').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')+`<dt class="tot">You gain</dt><dd class="tot">${N(c.gain)}</dd>`;
-  const mx=Math.max(c.realPlot,c.cost);
-  $('tb1').style.width=(c.realPlot/mx*100).toFixed(1)+'%';$('tb2').style.width=(c.realCash/mx*100).toFixed(1)+'%';
-  $('tv1').textContent=N(c.realPlot);$('tv2').textContent=N(c.realCash);
-  $('tnote').textContent=`If prices keep rising by ${+(st.inf*100).toFixed(2)}% a year, ${N(c.cost)} kept as cash will buy what ${N(c.realCash)} buys today.`;
+  const mx=Math.max(c.total,c.keepUp,c.cost);
+  [['tb2','tv2',c.cost],['tb3','tv3',c.keepUp],['tb1','tv1',c.total]].forEach(([b,v,x])=>{$(b).style.width=(x/mx*100).toFixed(1)+'%';$(v).textContent=N(x)});
+  $('tnote').textContent=`With prices rising ${+(st.inf*100).toFixed(2)}% a year, ${N(c.cost)} kept as cash will only buy what ${N(c.realCash)} buys today.`;
   drawChart()};
 sync();render();watch($('chart'),drawChart);
 $('plots').addEventListener('change',e=>{st.plot=e.target.value;if($('pi'))$('pi').value=st.plot;render()});
