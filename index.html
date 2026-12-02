@@ -534,9 +534,18 @@ const CFG={
   calc:{appr:0.15,farm:0.05,yrs:5,presets:[['Cautious',0.08],['Steady',0.15],['Strong',0.25]]},
   inflation:0.1406, inflationSource:'Headline inflation, NBS, October 2026',
   surveyFee:450000,
-  // Recent sales ticker. Add REAL sales only, newest first, without full names (e.g. 'A buyer in Lekki').
+  // Recent sales ticker. REAL Closed Won sales only (from Zoho CRM), initials only, approved by the owner.
+  // who: initials · what: what they did · when: a label ('November'), or date:'2026-12-01' to show "x days ago".
   // Leave the list empty and the ticker stays hidden. Never invent entries.
-  recentSales:[],
+  recentSales:[
+    {who:'Z.A.',what:'reserved a plot',when:'November'},
+    {who:'E.O.',what:'reserved 2 plots',when:'November'},
+    {who:'J.N.',what:'reserved a plot',when:'November'},
+    {who:'O.A.',what:'secured a bulk allocation',when:'November'},
+    {who:'P.U.',what:'reserved a plot',when:'November'},
+    {who:'G.A.',what:'reserved several plots',when:'November'},
+    {who:'P.A.',what:'reserved a plot',when:'November'},
+    {who:'E.A.',what:'reserved a plot',when:'November'}],
   // Zoho CRM web-to-lead: connected to the 'Banana Highland Website' Leads webform (assigned to Godwin)
   zoho:{action:'https://crm.zoho.com/crm/WebToLeadForm',xnQsjsdp:'ad37f31c31c0dfb212c5cc219a89e624184a9170626e9cea8e6752791ad98669',xmIwtLD:'7050f699d4ab391a6613962c212722aff79bffb9850f23c6ad4f81fdb2048639c2110c08ee48e1b33083c0dc7593f050',actionType:'TGVhZHM=',returnURL:'https://uvest.homes',product:'Banana Highland (website)'}
 };
@@ -717,7 +726,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a
   if(L.length&&OFFER!==undefined){
     const t=document.createElement('div');t.className='ticker';t.setAttribute('role','status');document.body.appendChild(t);
     const ago=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?'just now':h<24?h+' hr'+(h>1?'s':'')+' ago':Math.round(h/24)+' day'+(h>=48?'s':'')+' ago'};
-    let i=0;const show=()=>{const r=L[i++%L.length];t.textContent='';const b=document.createElement('b');b.textContent=r.who;t.append(b,` reserved ${r.what} · ${ago(r.when)}`);t.classList.add('on');setTimeout(()=>t.classList.remove('on'),6000)};
+    let i=0;const show=()=>{const r=L[i++%L.length];t.textContent='';const b=document.createElement('b');b.textContent=r.who;t.append(b,` ${r.what} · ${r.date?ago(r.date):r.when}`);t.classList.add('on');setTimeout(()=>t.classList.remove('on'),6000)};
     setTimeout(()=>{show();setInterval(show,20000)},8000);
   }
 }
