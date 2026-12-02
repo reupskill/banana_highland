@@ -71,8 +71,9 @@ nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 93%,
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .from{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-size:15px;color:#d6ecc8}
 .from b{display:block;font-size:28px;font-weight:900;color:#fff;line-height:1.1}
+.from em{display:block;font-style:normal;font-weight:800;font-size:14px;color:var(--g3);margin-top:2px}
 .proof{background:var(--g3);color:#0b2a17}
-.proof .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;align-items:center;justify-content:center;padding:14px 16px;font-weight:600;font-size:16px}
+.proof .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:center;padding:14px 16px;font-weight:600;font-size:16px}
 .proof b{font-family:"Caveat Brush",cursive;font-weight:400;font-size:28px;color:var(--g2);margin-right:4px}
 .pcd{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:800}
 .pcd i{font-style:normal;display:inline-flex;align-items:baseline;gap:2px;background:var(--g2);color:#fff;border-radius:10px;padding:4px 9px;font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
@@ -195,6 +196,10 @@ input[type=range]{width:100%;accent-color:#027E41;height:44px}
 .inl{display:flex;align-items:center;gap:8px;font-weight:700}
 .inl input{width:110px;min-height:46px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:800 17px "Nunito Sans"}
 input[type=range]:disabled{opacity:.35}
+.ticker{position:fixed;left:16px;bottom:16px;z-index:35;max-width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:6px solid var(--g1);border-radius:14px;padding:12px 14px;font-size:15px;box-shadow:0 8px 24px #0003;transform:translateY(140%);transition:transform .4s}
+.ticker.on{transform:none}
+.ticker b{font-weight:900}
+@media(max-width:900px){.ticker{bottom:84px}}
 .adv{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
 .adv summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--acc);list-style:none}
 .adv summary::after{content:'+';margin-left:8px;font-size:20px}
@@ -296,7 +301,7 @@ footer p{flex:1;min-width:16em;max-width:110ch}
     <div class="from" id="from"><span>300 sqm, special offer<b>₦1,620,000</b></span><span>500 sqm, special offer<b>₦2,000,000</b></span></div>
   </div></div>
 </header>
-<div class="proof"><div class="wrap"><span class="pcd" id="pcd">Offer prices end in <span id="pcdv"></span></span><span><b>12 plots</b> gone before pre-launch</span><span><b>7 sold</b> in the first 48 hours</span></div></div>
+<div class="proof"><div class="wrap"><span class="pcd" id="pcd">Limited plots left. Offer prices end in <span id="pcdv"></span></span><span><b>12 plots</b> gone before pre-launch</span><span><b>7 sold</b> in the first 48 hours</span></div></div>
 
 <section class="band" id="seasons">
   <div class="wrap">
@@ -488,6 +493,9 @@ const CFG={
   calc:{appr:0.15,farm:0.05,yrs:5,presets:[['Cautious',0.08],['Steady',0.15],['Strong',0.25]]},
   inflation:0.1406, inflationSource:'Headline inflation, NBS, October 2026',
   surveyFee:450000,
+  // Recent sales ticker. Add REAL sales only, newest first, without full names (e.g. 'A buyer in Lekki').
+  // Leave the list empty and the ticker stays hidden. Never invent entries.
+  recentSales:[],
   // Zoho CRM web-to-lead: connected to the 'Banana Highland Website' Leads webform (assigned to Godwin)
   zoho:{action:'https://crm.zoho.com/crm/WebToLeadForm',xnQsjsdp:'ad37f31c31c0dfb212c5cc219a89e624184a9170626e9cea8e6752791ad98669',xmIwtLD:'7050f699d4ab391a6613962c212722aff79bffb9850f23c6ad4f81fdb2048639c2110c08ee48e1b33083c0dc7593f050',actionType:'TGVhZHM=',returnURL:'https://uvest.homes',product:'Banana Highland (website)'}
 };
@@ -513,7 +521,7 @@ const watch=(el,fn)=>{const o=new ResizeObserver(fn);o.observe(el);return o};
 // countdown and offer copy
 {
   const p3=PLOTS[0],p5=PLOTS[1];
-  $('from').innerHTML=OFFER?`<span>300 sqm, special offer<b>${N(p3.offer)}</b></span><span>500 sqm, special offer<b>${N(p5.offer)}</b></span>`:`<span>300 sqm<b>${N(p3.list)}</b></span><span>500 sqm<b>${N(p5.list)}</b></span>`;
+  $('from').innerHTML=OFFER?[p3,p5].map(p=>`<span>${p.name}, special offer<b>${N(p.offer)}</b><em>Rises to ${N(p.list)} on 21 Dec (+${N(p.list-p.offer)})</em></span>`).join(''):`<span>300 sqm<b>${N(p3.list)}</b></span><span>500 sqm<b>${N(p5.list)}</b></span>`;
   $('offerp').textContent=`On 21 December the 500 sqm plot goes to ${N(p5.list)} and the 300 sqm plot to ${N(p3.list)}.`;
   if(!OFFER){$('offer').style.display='none';$('urgent').style.display='none';$('pcd').style.display='none'}
   const tick=()=>{const ms=new Date(CFG.offerEnds)-Date.now();if(ms<=0){$('cd').textContent='';$('cdbig').innerHTML='';$('pcd').style.display='none';return}
@@ -653,6 +661,17 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a
       const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-(1-k)**3;el.textContent=Math.round(from+(to-from)*e).toLocaleString('en-NG');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
     const countObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){run(e.target);countObs.unobserve(e.target)}},{threshold:.6});
     els.forEach(el=>countObs.observe(el));
+  }
+}
+
+// recent sales ticker (only real entries from CFG.recentSales)
+{
+  const L=CFG.recentSales||[];
+  if(L.length&&OFFER!==undefined){
+    const t=document.createElement('div');t.className='ticker';t.setAttribute('role','status');document.body.appendChild(t);
+    const ago=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?'just now':h<24?h+' hr'+(h>1?'s':'')+' ago':Math.round(h/24)+' day'+(h>=48?'s':'')+' ago'};
+    let i=0;const show=()=>{const r=L[i++%L.length];t.textContent='';const b=document.createElement('b');b.textContent=r.who;t.append(b,` reserved ${r.what} · ${ago(r.when)}`);t.classList.add('on');setTimeout(()=>t.classList.remove('on'),6000)};
+    setTimeout(()=>{show();setInterval(show,20000)},8000);
   }
 }
 
