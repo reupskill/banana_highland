@@ -195,7 +195,7 @@ input[type=range]{width:100%;accent-color:#027E41;height:44px}
 .chips button[aria-pressed=true]{background:var(--g1);border-color:var(--g1);color:#fff}
 .inl{display:flex;align-items:center;gap:8px;font-weight:700}
 .inl input{width:110px;min-height:46px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:800 17px "Nunito Sans"}
-input[type=range]:disabled{opacity:.35}
+input[type=range].off{opacity:.4}
 .ticker{position:fixed;left:16px;bottom:16px;z-index:35;max-width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:6px solid var(--g1);border-radius:14px;padding:12px 14px;font-size:15px;box-shadow:0 8px 24px #0003;transform:translateY(140%);transition:transform .4s}
 .ticker.on{transform:none}
 .ticker b{font-weight:900}
@@ -597,7 +597,7 @@ $('plots').innerHTML=PLOTS.map(p=>`<label><input type="radio" name="plot" value=
 $('chips').innerHTML=CFG.calc.presets.map(([n,v])=>`<button type="button" data-a="${v}">${n} ${P(v)}</button>`).join('');
 $('infsrc').textContent=CFG.inflationSource+'.';
 const pct=v=>(Math.round(v*1000)/10).toString().replace(/\.0$/,'')+'%';
-const sync=()=>{document.querySelectorAll('[name=plot]').forEach(r=>r.checked=r.value===st.plot);$('qty').value=st.qty;$('yrs').value=st.yrs;$('appr').value=Math.round(st.appr*100);$('farmr').value=st.farmr*100;$('farm').checked=st.farm;$('farmr').disabled=!st.farm;$('svy').checked=st.svy;if(document.activeElement!==$('inf'))$('inf').value=+(st.inf*100).toFixed(2);
+const sync=()=>{document.querySelectorAll('[name=plot]').forEach(r=>r.checked=r.value===st.plot);$('qty').value=st.qty;$('yrs').value=st.yrs;$('appr').value=Math.round(st.appr*100);$('farmr').value=st.farmr*100;$('farm').checked=st.farm;$('farmr').classList.toggle('off',!st.farm);$('svy').checked=st.svy;if(document.activeElement!==$('inf'))$('inf').value=+(st.inf*100).toFixed(2);
   document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.a-st.appr)<1e-9))};
 const calc=()=>{const p=PLOTS.find(x=>x.id===st.plot),q=st.qty,yrs=st.yrs;
   const land=p.price*q,svy=st.svy&&p.sqm<=700?CFG.surveyFee*q:0,cost=land+svy,yearly=st.farm?land*st.farmr:0,series=[];
@@ -626,7 +626,7 @@ const drawChart=()=>{
 const render=()=>{
   try{localStorage.setItem('bh-calc3',JSON.stringify(st))}catch(e){}
   cur=calc();const c=cur,p=c.p,yl=st.yrs+(st.yrs>1?' years':' year');
-  $('yv').textContent=yl;$('ty').textContent=yl;$('av').textContent=pct(st.appr);$('fv').textContent=st.farm?pct(st.farmr):'Not joined';$('qlbl').textContent='How many '+p.unit;
+  $('yv').textContent=yl;$('ty').textContent=yl;$('av').textContent=pct(st.appr);$('fv').textContent=st.farm?pct(st.farmr):'Off';$('qlbl').textContent='How many '+p.unit;
   $('rl').textContent=`What you could have after ${yl}`;
   $('tv').textContent=N(c.total);$('mv').textContent=N(c.total)+' · +'+P(c.roi);
   $('roi').textContent=(c.roi>=0?'+':'')+P(c.roi);$('ann').textContent='about '+pct(c.ann)+' a year';
@@ -647,7 +647,7 @@ $('qty').onblur=()=>sync();
 $('yrs').oninput=e=>{st.yrs=+e.target.value;render()};
 $('appr').oninput=e=>{st.appr=+e.target.value/100;sync();render()};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.appr=+b.dataset.a;sync();render()};
-$('farmr').oninput=e=>{st.farmr=+e.target.value/100;render()};
+$('farmr').oninput=e=>{st.farmr=+e.target.value/100;if(!st.farm){st.farm=true;sync()}render()};
 $('farm').onchange=e=>{st.farm=e.target.checked;sync();render()};
 $('svy').onchange=e=>{st.svy=e.target.checked;render()};
 $('inf').oninput=e=>{const v=parseFloat(e.target.value);if(v>=0&&v<=60){st.inf=v/100;render()}};
