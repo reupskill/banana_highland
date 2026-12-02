@@ -208,10 +208,12 @@ input[type=range]{width:100%;accent-color:#027E41;height:44px}
 .inl{display:flex;align-items:center;gap:8px;font-weight:700}
 .inl input{width:110px;min-height:46px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:800 17px "Nunito Sans"}
 input[type=range].off{opacity:.4}
-.ticker{position:fixed;left:16px;bottom:16px;z-index:35;max-width:min(360px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:6px solid var(--g1);border-radius:14px;padding:12px 14px;font-size:15px;box-shadow:0 8px 24px #0003;transform:translateY(140%);transition:transform .4s}
-.ticker.on{transform:none}
-.ticker b{font-weight:900}
-@media(max-width:900px){.ticker{bottom:84px}}
+.live{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px;font-size:15px;box-shadow:0 2px 8px #0b2a1722;transition:opacity .35s;max-width:100%}
+.live::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#1a9e55;box-shadow:0 0 0 0 #1a9e5599;animation:pulse 1.8s infinite}
+.live span{min-width:0;line-height:1.3}.live strong{font-weight:900}.live em{font-style:normal;color:#4b6455}
+.live.fade{opacity:0}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #1a9e5500}100%{box-shadow:0 0 0 0 #1a9e5500}}
+@media(prefers-reduced-motion:reduce){.live::before{animation:none}.live{transition:none}}
 .lock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
 .lock div{background:#ffffff14;border:1px solid #ffffff2e;border-radius:16px;padding:12px 14px}
 .lock span{display:block;font-size:14px;color:#d6ecc8}
@@ -332,7 +334,7 @@ footer p{flex:1;min-width:16em;max-width:110ch}
     <div class="from" id="from"><span>300 sqm, special offer<b>₦1,620,000</b></span><span>500 sqm, special offer<b>₦2,000,000</b></span></div>
   </div></div>
 </header>
-<div class="proof"><div class="wrap"><span class="pcd" id="pcd">Limited plots left. Offer prices end in <span id="pcdv"></span></span><span><b>12 plots</b> gone before pre-launch</span><span><b>7 sold</b> in the first 48 hours</span></div></div>
+<div class="proof"><div class="wrap"><span class="pcd" id="pcd">Limited plots left. Offer prices end in <span id="pcdv"></span></span><span><b>12 plots</b> gone before pre-launch</span><span><b>7 sold</b> in the first 48 hours</span><span class="live" id="live" hidden aria-live="polite"></span></div></div>
 
 <section class="band" id="seasons">
   <div class="wrap">
@@ -534,18 +536,31 @@ const CFG={
   calc:{appr:0.15,farm:0.05,yrs:5,presets:[['Cautious',0.08],['Steady',0.15],['Strong',0.25]]},
   inflation:0.1406, inflationSource:'Headline inflation, NBS, October 2026',
   surveyFee:450000,
-  // Recent sales ticker. REAL Closed Won sales only (from Zoho CRM), initials only, approved by the owner.
-  // who: initials · what: what they did · when: a label ('November'), or date:'2026-12-01' to show "x days ago".
-  // Leave the list empty and the ticker stays hidden. Never invent entries.
+  // Recent sales, shown rotating in the strip under the hero. REAL Closed Won sales only (from Zoho CRM),
+  // first name + last initial, approved by the owner.
+  // who: name · what: what they did · when: a label ('November'), or date:'2026-12-01' to show "x days ago".
+  // Leave the list empty and the strip line stays hidden. Never invent entries.
   recentSales:[
-    {who:'Z.A.',what:'reserved a plot',when:'November'},
-    {who:'E.O.',what:'reserved 2 plots',when:'November'},
-    {who:'J.N.',what:'reserved a plot',when:'November'},
-    {who:'O.A.',what:'secured a bulk allocation',when:'November'},
-    {who:'P.U.',what:'reserved a plot',when:'November'},
-    {who:'G.A.',what:'reserved several plots',when:'November'},
-    {who:'P.A.',what:'reserved a plot',when:'November'},
-    {who:'E.A.',what:'reserved a plot',when:'November'}],
+    {who:'Zainab A.',what:'reserved a plot',when:'November'},
+    {who:'Olufemi A.',what:'secured a bulk allocation',when:'November'},
+    {who:'Joyce N.',what:'reserved a plot',when:'November'},
+    {who:'Emmanuel O.',what:'reserved 2 plots',when:'November'},
+    {who:'Tunde S.',what:'reserved a plot',when:'November'},
+    {who:'Gideon A.',what:'reserved several plots',when:'November'},
+    {who:'Precious U.',what:'reserved a plot',when:'November'},
+    {who:'Favour O.',what:'reserved land',when:'November'},
+    {who:'Fiyinfoluwa A.',what:'reserved a plot',when:'November'},
+    {who:'Ismahel O.',what:'reserved several plots',when:'November'},
+    {who:'Peace A.',what:'reserved a plot',when:'November'},
+    {who:'Opeyemi O.',what:'reserved land',when:'November'},
+    {who:'Ifeoluwa L.',what:'reserved a plot',when:'November'},
+    {who:'Oluwanifemi A.',what:'reserved several plots',when:'November'},
+    {who:'Emmanuel A.',what:'reserved a plot',when:'November'},
+    {who:'Hannah O.',what:'reserved land',when:'November'},
+    {who:'Daniel E.',what:'reserved a plot',when:'November'},
+    {who:'Farooq Y.',what:'reserved land',when:'November'},
+    {who:'Onipede O.',what:'reserved a plot',when:'November'},
+    {who:'Olanrewaju M.',what:'reserved land',when:'November'}],
   // Zoho CRM web-to-lead: connected to the 'Banana Highland Website' Leads webform (assigned to Godwin)
   zoho:{action:'https://crm.zoho.com/crm/WebToLeadForm',xnQsjsdp:'ad37f31c31c0dfb212c5cc219a89e624184a9170626e9cea8e6752791ad98669',xmIwtLD:'7050f699d4ab391a6613962c212722aff79bffb9850f23c6ad4f81fdb2048639c2110c08ee48e1b33083c0dc7593f050',actionType:'TGVhZHM=',returnURL:'https://uvest.homes',product:'Banana Highland (website)'}
 };
@@ -720,14 +735,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a
   }
 }
 
-// recent sales ticker (only real entries from CFG.recentSales)
+// recent sales, rotating in the strip (only real entries from CFG.recentSales)
 {
-  const L=CFG.recentSales||[];
-  if(L.length&&OFFER!==undefined){
-    const t=document.createElement('div');t.className='ticker';t.setAttribute('role','status');document.body.appendChild(t);
+  const L=CFG.recentSales||[],el=$('live');
+  if(L.length){
     const ago=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?'just now':h<24?h+' hr'+(h>1?'s':'')+' ago':Math.round(h/24)+' day'+(h>=48?'s':'')+' ago'};
-    let i=0;const show=()=>{const r=L[i++%L.length];t.textContent='';const b=document.createElement('b');b.textContent=r.who;t.append(b,` ${r.what} · ${r.date?ago(r.date):r.when}`);t.classList.add('on');setTimeout(()=>t.classList.remove('on'),6000)};
-    setTimeout(()=>{show();setInterval(show,20000)},8000);
+    let i=0;const show=()=>{const r=L[i++%L.length];el.textContent='';const b=document.createElement('strong');b.textContent=r.who;const w=document.createElement('em');w.textContent=' · '+(r.date?ago(r.date):r.when);const t=document.createElement('span');t.append(b,' '+r.what,w);el.append(t);el.classList.remove('fade')};
+    el.hidden=false;show();
+    setInterval(()=>{el.classList.add('fade');setTimeout(show,350)},4000);
   }
 }
 
