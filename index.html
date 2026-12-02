@@ -657,7 +657,7 @@ const drawChart=()=>{
   const lx=L+slot*(n-.5),lt=y(c.total)-cs*76-8;
   g+=`<text class="hi" x="${Math.min(lx+tw,W-4)}" y="${Math.max(16,lt)}" text-anchor="end">${S(c.total)}</text>`;
   g+=`<line x1="0" x2="${W}" y1="${y(c.cost)}" y2="${y(c.cost)}" stroke="#13592D" stroke-width="1.5" stroke-dasharray="5 5"/>${L>8?`<text x="0" y="${y(c.cost)-22}">You paid</text><text x="0" y="${y(c.cost)-6}" class="hi" style="font-size:14px">${S(c.cost)}</text>`:''}`;
-  if(OFFER){const yd=y(c.listVal);g+=`<line x1="0" x2="${W}" y1="${yd}" y2="${yd}" stroke="#7FC241" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/>${L>8?`<text x="0" y="${yd-22}" style="fill:#3f7d1c;font-weight:800">From 21 Dec</text><text x="0" y="${yd-6}" class="hi" style="font-size:14px;fill:#3f7d1c">${S(c.listVal)}</text>`:''}`}
+  if(OFFER){const yd=y(c.listVal);g+=`<line x1="0" x2="${W}" y1="${yd}" y2="${yd}" stroke="#7FC241" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/>${L>8?`<text x="0" y="${yd-22}" style="fill:#5c9e2e;font-weight:800">From 21 Dec</text><text x="0" y="${yd-6}" class="hi" style="font-size:14px;fill:#5c9e2e">${S(c.listVal)}</text>`:''}`}
   s.innerHTML=g};
 const render=()=>{
   try{localStorage.setItem('bh-calc3',JSON.stringify(st))}catch(e){}
