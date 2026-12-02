@@ -83,7 +83,6 @@ Before every merge:
 - [ ] Finance (Lola) to approve the bulk discounts (acre 5%, hectare 7.5%) against the internal pricing model before they're promoted
 - [ ] Update `CFG.inflation` when NBS publishes November 2026 inflation (mid-December)
 - [ ] Securities counsel sign-off on public farming-return figures (CIS gate) before any paid promotion
-- [ ] Confirm the hero sales claims ("12 plots gone before pre-launch", "7 sold in the first 48 hours") are still current
 - [ ] Add a "Banana Highland Website" option to Zoho's Lead Source picklist, then send `Lead Source` from the form
 - [ ] Add acre and hectare to Zoho's "Preferred Plot Size" field, then map the plot choice to it
 - [ ] Thank-you page on uvest.homes, then point the webform return URL to it

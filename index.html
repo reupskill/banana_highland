@@ -87,9 +87,6 @@ nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 93%,
 .proof{background:var(--g3);color:#0b2a17}
 .proof .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:center;padding:14px 16px;font-weight:600;font-size:16px}
 .proof b{font-family:"Caveat Brush",cursive;font-weight:400;font-size:28px;color:var(--g2);margin-right:4px}
-.pcd{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:800}
-.pcd i{font-style:normal;display:inline-flex;align-items:baseline;gap:2px;background:var(--g2);color:#fff;border-radius:10px;padding:4px 9px;font-weight:900;font-size:20px;font-variant-numeric:tabular-nums}
-.pcd i small{font-size:13px;font-weight:700;color:#cfe8bf}
 /* season story */
 .story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:32px}
 .stick{position:sticky;top:84px;align-self:start;background:var(--tint);border-radius:28px;padding:16px}
@@ -209,7 +206,7 @@ input[type=range]{width:100%;accent-color:#027E41;height:44px}
 .inl{display:flex;align-items:center;gap:8px;font-weight:700}
 .inl input{width:110px;min-height:46px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:800 17px "Nunito Sans"}
 input[type=range].off{opacity:.4}
-.live{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px;font-size:15px;box-shadow:0 2px 8px #0b2a1722;transition:opacity .35s;max-width:100%}
+.live{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:9px 18px;font-size:17px;box-shadow:0 2px 8px #0b2a1722;transition:opacity .35s;max-width:100%}
 .live::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#1a9e55;box-shadow:0 0 0 0 #1a9e5599;animation:pulse 1.8s infinite}
 .live span{min-width:0;line-height:1.3}.live strong{font-weight:900}.live em{font-style:normal;color:#4b6455}
 .live.fade{opacity:0}
@@ -336,7 +333,7 @@ footer p{flex:1;min-width:16em;max-width:110ch}
     <div class="from" id="from"><span>300 sqm, special offer<b>₦1,620,000</b></span><span>500 sqm, special offer<b>₦2,000,000</b></span></div>
   </div></div>
 </header>
-<div class="proof"><div class="wrap"><span class="pcd" id="pcd">Limited plots left. Offer prices end in <span id="pcdv"></span></span><span><b>12 plots</b> gone before pre-launch</span><span><b>7 sold</b> in the first 48 hours</span><span class="live" id="live" hidden aria-live="polite"></span></div></div>
+<div class="proof" id="proof" hidden><div class="wrap"><span class="live" id="live" aria-live="polite"></span></div></div>
 
 <section class="band" id="seasons">
   <div class="wrap">
@@ -592,12 +589,11 @@ const watch=(el,fn)=>{const o=new ResizeObserver(fn);o.observe(el);return o};
   $('from').innerHTML=OFFER?`<div class="fomo"><div class="fh"><span>Price goes up in</span><b id="fcd"></b></div>${[p3,p5].map(p=>`<div class="fr"><span class="fn">${p.name}</span><span class="ft"><small>Today</small><b>${N(p.offer)}</b></span><span class="fa" aria-hidden="true">→</span><span class="fl"><small>From 21 Dec</small><b>${N(p.list)}</b></span><span class="fb">+${N(p.list-p.offer)}</span></div>`).join('')}<a class="btn b-lime fbtn" href="#book">Lock in today's price</a></div>`:`<span>300 sqm<b>${N(p3.list)}</b></span><span>500 sqm<b>${N(p5.list)}</b></span>`;
   $('lock').innerHTML=[p3,p5].map(p=>`<div><span>${p.name}</span><b>${N(p.price)}</b>${OFFER?`<em>${N(p.list)} from 21 Dec</em>`:''}</div>`).join('');
   $('offerp').textContent=`On 21 December the 500 sqm plot goes to ${N(p5.list)} and the 300 sqm plot to ${N(p3.list)}.`;
-  if(!OFFER){$('offer').style.display='none';$('urgent').style.display='none';$('pcd').style.display='none'}
-  const tick=()=>{const ms=new Date(CFG.offerEnds)-Date.now();if(ms<=0){$('cd').textContent='';$('cdbig').innerHTML='';$('pcd').style.display='none';return}
+  if(!OFFER){$('offer').style.display='none';$('urgent').style.display='none'}
+  const tick=()=>{const ms=new Date(CFG.offerEnds)-Date.now();if(ms<=0){$('cd').textContent='';$('cdbig').innerHTML='';return}
     const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sc=Math.floor(ms%6e4/1e3);
     $('cd').textContent=d+' days '+h+' hrs left at offer prices.';
     if($('fcd'))$('fcd').textContent=`${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(sc).padStart(2,'0')}s`;
-    $('pcdv').innerHTML=[[d,'d'],[h,'h'],[m,'m'],[sc,'s']].map(([v,l])=>`<i>${String(v).padStart(2,'0')}<small>${l}</small></i>`).join('');
     $('cdbig').innerHTML=[[d,'days'],[h,'hours'],[m,'mins'],[sc,'secs']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};
   tick();if(OFFER)setInterval(tick,1000);
 }
@@ -746,7 +742,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a
   if(L.length){
     const ago=d=>{const h=Math.round((Date.now()-new Date(d))/36e5);return h<1?'just now':h<24?h+' hr'+(h>1?'s':'')+' ago':Math.round(h/24)+' day'+(h>=48?'s':'')+' ago'};
     let i=0;const show=()=>{const r=L[i++%L.length];el.textContent='';const b=document.createElement('strong');b.textContent=r.who;const w=document.createElement('em');w.textContent=' · '+(r.date?ago(r.date):r.when);const t=document.createElement('span');t.append(b,' '+r.what,w);el.append(t);el.classList.remove('fade')};
-    el.hidden=false;show();
+    $('proof').hidden=false;show();
     setInterval(()=>{el.classList.add('fade');setTimeout(show,350)},4000);
   }
 }
