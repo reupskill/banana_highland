@@ -72,6 +72,19 @@ nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 93%,
 .from{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-size:15px;color:#d6ecc8}
 .from b{display:block;font-size:28px;font-weight:900;color:#fff;line-height:1.1}
 .from em{display:block;font-style:normal;font-weight:800;font-size:14px;color:var(--g3);margin-top:2px}
+.fomo{width:100%;max-width:560px;background:#fff;color:#10261a;border-radius:20px;overflow:hidden;box-shadow:0 12px 32px #0006}
+.fh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;background:var(--yel);color:#3a2a00;padding:10px 16px;font-weight:800;font-size:15px}
+.fh b{font-size:22px;font-weight:900;color:#10261a;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.fr{display:grid;grid-template-columns:max-content minmax(0,1fr) auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #e3eadc}
+.fn{font:400 20px "Caveat Brush",cursive;color:var(--g1);white-space:nowrap}
+.ft small,.fl small{display:block;font-size:12px;font-weight:700;color:#5b6b60}
+.ft b{font-size:clamp(19px,2vw,24px);font-weight:900;color:var(--g1);white-space:nowrap}
+.fl b{font-size:clamp(16px,1.7vw,19px);font-weight:800;color:#4f5d53;white-space:nowrap}
+.fa{font-size:20px;color:#b54708;font-weight:900}
+.fb{background:#b54708;color:#fff;border-radius:12px;padding:5px 9px;font-weight:900;font-size:14px;text-align:center;white-space:nowrap;line-height:1.15}
+.fb small{display:block;font-size:12px;font-weight:700;opacity:.9}
+.fbtn{margin:12px 16px 14px;width:calc(100% - 32px)}
+@media(max-width:520px){.fr{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.fn{grid-column:1/-1}.fa{display:none}.ft{grid-column:1;grid-row:2}.fb{grid-column:2;grid-row:2 / span 2;align-self:center}.fl{grid-column:1;grid-row:3}.fl small{display:inline;margin-right:6px}.ft b{font-size:24px}}
 .proof{background:var(--g3);color:#0b2a17}
 .proof .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:center;padding:14px 16px;font-weight:600;font-size:16px}
 .proof b{font-family:"Caveat Brush",cursive;font-weight:400;font-size:28px;color:var(--g2);margin-right:4px}
@@ -547,13 +560,14 @@ const watch=(el,fn)=>{const o=new ResizeObserver(fn);o.observe(el);return o};
 // countdown and offer copy
 {
   const p3=PLOTS[0],p5=PLOTS[1];
-  $('from').innerHTML=OFFER?[p3,p5].map(p=>`<span>${p.name}, special offer<b>${N(p.offer)}</b><em>Rises to ${N(p.list)} on 21 Dec (+${N(p.list-p.offer)})</em></span>`).join(''):`<span>300 sqm<b>${N(p3.list)}</b></span><span>500 sqm<b>${N(p5.list)}</b></span>`;
+  $('from').innerHTML=OFFER?`<div class="fomo"><div class="fh"><span>Price goes up in</span><b id="fcd"></b></div>${[p3,p5].map(p=>`<div class="fr"><span class="fn">${p.name}</span><span class="ft"><small>Today</small><b>${N(p.offer)}</b></span><span class="fa" aria-hidden="true">→</span><span class="fl"><small>From 21 Dec</small><b>${N(p.list)}</b></span><span class="fb">+${N(p.list-p.offer)}<small>+${Math.round((p.list/p.offer-1)*100)}%</small></span></div>`).join('')}<a class="btn b-lime fbtn" href="#book">Lock in today's price</a></div>`:`<span>300 sqm<b>${N(p3.list)}</b></span><span>500 sqm<b>${N(p5.list)}</b></span>`;
   $('lock').innerHTML=[p3,p5].map(p=>`<div><span>${p.name}</span><b>${N(p.price)}</b>${OFFER?`<em>${N(p.list)} from 21 Dec</em>`:''}</div>`).join('');
   $('offerp').textContent=`On 21 December the 500 sqm plot goes to ${N(p5.list)} and the 300 sqm plot to ${N(p3.list)}.`;
   if(!OFFER){$('offer').style.display='none';$('urgent').style.display='none';$('pcd').style.display='none'}
   const tick=()=>{const ms=new Date(CFG.offerEnds)-Date.now();if(ms<=0){$('cd').textContent='';$('cdbig').innerHTML='';$('pcd').style.display='none';return}
     const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),sc=Math.floor(ms%6e4/1e3);
     $('cd').textContent=d+' days '+h+' hrs left at offer prices.';
+    if($('fcd'))$('fcd').textContent=`${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(sc).padStart(2,'0')}s`;
     $('pcdv').innerHTML=[[d,'d'],[h,'h'],[m,'m'],[sc,'s']].map(([v,l])=>`<i>${String(v).padStart(2,'0')}<small>${l}</small></i>`).join('');
     $('cdbig').innerHTML=[[d,'days'],[h,'hours'],[m,'mins'],[sc,'secs']].map(([v,l])=>`<div><b>${String(v).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};
   tick();if(OFFER)setInterval(tick,1000);
