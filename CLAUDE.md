@@ -74,7 +74,7 @@ The `xnQsjsdp` / `xmIwtLD` keys are public form identifiers, so committing them 
 Before every merge:
 1. Serve locally and check widths of 1280px, 720px and 390px. There must be no horizontal scroll, and every image must load.
 2. Test the lead form **without creating real CRM records**: intercept the POST to `crm.zoho.com/**` with Playwright, check the fields above are present, then abort the request.
-3. Check the calculator against a hand-worked case. 1 × 500 sqm at the ₦2,000,000 offer, 15% growth, 5% harvest, 5 years, farming on: land value ₦4,022,714 + harvest income ₦400,000 = **₦4,422,714** (+121%). Side by side at 14.06% inflation: kept as cash ₦2,000,000 (buys what ₦1,036,008 buys today), needed to keep up with prices ₦3,861,xxx, in Banana Highland ₦4,422,714.
+3. Check the calculator against a hand-worked case. 1 × 500 sqm at the ₦2,000,000 offer, 15% growth, 5% harvest, 5 years, farming on: land value ₦4,022,714 + harvest income ₦400,000 = **₦4,422,714** (+121%). "Where your money could be" box at 14.06% inflation: kept as cash ₦2,000,000 (buys what ₦1,036,008 buys today), needed to keep up with prices ₦3,861,xxx, in Banana Highland ₦4,422,714.
 4. Check that light and dark themes both read well.
 
 ## Open items

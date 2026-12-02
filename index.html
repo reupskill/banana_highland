@@ -234,7 +234,9 @@ input[type=range].off{opacity:.4}
 .adv[open] summary::after{content:'–'}
 .today{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
 .today h3{font-size:19px;font-weight:900;margin-bottom:10px}
-.tbar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}
+.tbar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:12px;font-size:15px}
+.tbar span strong{display:block;font-weight:800}
+.tbar span small{display:block;font-size:13px;color:var(--soft);line-height:1.35}
 .tbar div{height:18px;background:var(--tint);border-radius:9px;overflow:hidden}
 .tbar i{display:block;height:100%;border-radius:9px;background:var(--g1);transition:width .4s}
 .tbar i.cash{background:#b54708}
@@ -381,10 +383,11 @@ footer p{flex:1;min-width:16em;max-width:110ch}
         <div class="fig"><svg id="chart" role="img" aria-label="Year by year value, drawn as plantain plants, against the cost of living"></svg></div>
         <div class="legend"><span><i style="background:#cdbfa4"></i>What you paid</span><span><i style="background:#027E41"></i>Land value growth</span><span><i style="background:#F2C811"></i>Harvest income collected</span><span><i style="background:none;border-top:3px dashed #b54708;height:0;vertical-align:4px"></i>Cost of living</span></div>
         <dl class="kv" id="kv"></dl>
-        <div class="today"><h3>Your money after <span id="ty">5 years</span>, side by side</h3>
-          <div class="tbar"><span>Kept as cash</span><div><i id="tb2" class="cash"></i></div><b id="tv2"></b></div>
-          <div class="tbar"><span>Needed just to keep up with prices</span><div><i id="tb3" class="keep"></i></div><b id="tv3"></b></div>
-          <div class="tbar"><span>In Banana Highland</span><div><i id="tb1"></i></div><b id="tv1"></b></div>
+        <div class="today"><h3>Where your <span id="tamt"></span> could be in <span id="ty">5 years</span></h3>
+          <p class="note" style="margin:0 0 12px">Prices in Nigeria rise every year. Here is the same money three ways.</p>
+          <div class="tbar"><span><strong>1. Kept as cash</strong><small id="ts2"></small></span><div><i id="tb2" class="cash"></i></div><b id="tv2"></b></div>
+          <div class="tbar"><span><strong>2. Cost of the same things then</strong><small id="ts3"></small></span><div><i id="tb3" class="keep"></i></div><b id="tv3"></b></div>
+          <div class="tbar"><span><strong>3. In a Banana Highland plot</strong><small id="ts1"></small></span><div><i id="tb1"></i></div><b id="tv1"></b></div>
           <p class="note" id="tnote" style="margin-top:6px"></p></div>
         <a class="btn b-green" href="#book" id="sendp" style="width:100%;margin-top:16px">Lock in the offer price, book an inspection</a>
         <p class="note">An illustration, not a promise. Land prices can rise more slowly or fall, and harvest income varies with each harvest and the market. Farming terms are in the participation agreement.</p>
@@ -650,7 +653,12 @@ const render=()=>{
   $('kv').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')+`<dt class="tot">You gain</dt><dd class="tot">${N(c.gain)}</dd>`;
   const mx=Math.max(c.total,c.keepUp,c.cost);
   [['tb2','tv2',c.cost],['tb3','tv3',c.keepUp],['tb1','tv1',c.total]].forEach(([b,v,x])=>{$(b).style.width=(x/mx*100).toFixed(1)+'%';$(v).textContent=N(x)});
-  $('tnote').textContent=`With prices rising ${+(st.inf*100).toFixed(2)}% a year, ${N(c.cost)} kept as cash will only buy what ${N(c.realCash)} buys today.`;
+  const ip=+(st.inf*100).toFixed(2)+'%';
+  $('tamt').textContent=N(c.cost);
+  $('ts2').textContent=`Still ${N(c.cost)}, but it will only buy what ${N(c.realCash)} buys today`;
+  $('ts3').textContent=`What ${N(c.cost)} of shopping today will cost then (prices up ${ip} a year)`;
+  $('ts1').textContent=!st.farm?'Land value (farming not joined)':c.inc>0?`Land value ${N(c.val)} + harvest income ${N(c.inc)}`:'Land value (harvest income starts in year 2)';
+  $('tnote').textContent=`Line 3 uses the growth and harvest rates you picked above. It is an illustration, not a promise. Price rise: ${CFG.inflationSource}.`;
   drawChart()};
 sync();render();watch($('chart'),drawChart);
 $('plots').addEventListener('change',e=>{st.plot=e.target.value;if($('pi'))$('pi').value=st.plot;render()});
