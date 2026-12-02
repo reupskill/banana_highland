@@ -43,7 +43,7 @@ Current values (December 2026 campaign):
 - Banana Highland is a **residential estate**, not an agricultural investment scheme. Never describe the farming as an investment product, and never promise, guarantee or imply fixed returns.
 - Farming income is always "illustrative", "varies with harvest and market", "not guaranteed". Keep the calculator disclaimer and the footer disclaimer intact.
 - Wording around farming returns must stay conservative: a written opinion from securities counsel on collective investment scheme (CIS) classification is a gate before pushing yield figures publicly.
-- Don't invent testimonials, sales figures, awards or credentials. The only proof points are Uvest's stated figures (15+ projects, 1,000+ clients, 4,000+ realtors) and sales claims the owner supplies.
+- Don't invent testimonials, sales figures, awards or credentials. The only proof points are Uvest's stated figures (15+ projects, 2,113 clients served (counts up from 10 when scrolled into view), 500+ sales partners) and sales claims the owner supplies.
 
 ### Formatting
 - Currency is always Naira with the ₦ sign and thousand separators (₦1,350,000), never `$` and never `N`. Use the `N()` helper.

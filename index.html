@@ -195,6 +195,10 @@ input[type=range]{width:100%;accent-color:#027E41;height:44px}
 .inl{display:flex;align-items:center;gap:8px;font-weight:700}
 .inl input{width:110px;min-height:46px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:800 17px "Nunito Sans"}
 input[type=range]:disabled{opacity:.35}
+.adv{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
+.adv summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--acc);list-style:none}
+.adv summary::after{content:'+';margin-left:8px;font-size:20px}
+.adv[open] summary::after{content:'–'}
 .today{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
 .today h3{font-size:19px;font-weight:900;margin-bottom:10px}
 .tbar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}
@@ -217,6 +221,14 @@ input[type=range]:disabled{opacity:.35}
 .proj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
 .proj div{border:1px solid #ffffff33;border-radius:16px;padding:14px;font-size:15px;color:#d6ecc8}
 .proj b{display:block;color:#fff;font-size:17px}
+.faq-side{position:sticky;top:90px}
+.faq-photo{margin:20px 0 0;border-radius:20px;overflow:hidden;position:relative}
+.faq-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.faq-photo figcaption{position:absolute;left:12px;bottom:12px;background:#13592Dd9;color:#fff;font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px}
+.checks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.checks li{position:relative;padding-left:30px;font-weight:600}
+.checks li::before{content:'';position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--g3) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%230b2a17' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.faq-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;padding:16px 0;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -249,6 +261,7 @@ footer p{flex:1;min-width:16em;max-width:110ch}
 @media(max-width:900px){
  .hero{display:block;min-height:0}.hero>img{position:static;height:300px;object-position:72% 35%}.hero::before{display:none}.htext>div{max-width:none}
  .story,.calc,.two{grid-template-columns:minmax(0,1fr)}
+ .faq-side{position:static}
  .stick{top:60px;z-index:5;padding:8px;border-radius:0 0 20px 20px;margin-inline:calc(-1*max(5vw,16px))}
  .dio{max-height:32vh;margin:0 auto;width:auto}
  .steps .st{min-height:56vh}
@@ -299,7 +312,7 @@ footer p{flex:1;min-width:16em;max-width:110ch}
         <div class="st" data-s="1"><small>First season</small><h3>Opt in, and planting begins</h3><p>A vetted farm management company plants plantain on your plot. Nothing permanent goes in the ground, and there's no fee out of your pocket.</p><img src="img/planting.jpg" alt="A young plantain plant in freshly prepared soil" style="object-position:100% 100%"><span class="tag">Farming is optional</span></div>
         <div class="st" data-s="2"><small>While it grows</small><h3>Experts manage it. You get on with life.</h3><p>Independent agronomists and external auditors work alongside the farm company. Uvest oversees their performance and stays your contact for everything about your land.</p><img src="img/farmer.jpg" alt="A farmer holding a fresh bunch of plantain" style="aspect-ratio:4/3;object-position:50% 25%"><span class="tag">Managed for you</span></div>
         <div class="st" data-s="3"><small>Around 12 to 18 months</small><h3>Harvest, then payout</h3><p>Harvest revenue, minus running costs, the management fee and a reserve, is shared by land size. After each audited cycle, the farm company pays your bank account directly, with a full breakdown.</p><img src="img/harvest.jpg" alt="A crate of freshly harvested plantain" style="object-position:50% 60%"><span class="tag">Audited profit &amp; loss every cycle</span></div>
-        <div class="st" data-s="4"><small>Whenever you're ready</small><h3>Give notice, and build your home</h3><p>We clear your plot and hand it over for construction. Or renew for another cycle, opt out, or sell: you hold the title, so it's your call.</p><span class="tag">Your land, your timing</span></div>
+        <div class="st" data-s="4"><small>Whenever you're ready</small><h3>Give notice, and build your home</h3><p>We clear your plot and hand it over for construction. Or renew for another cycle, opt out, or sell: you hold the title, so it's your call.</p><img src="img/build.jpg" alt="A model of finished homes held above the plantain fields" style="object-position:50% 0%"><span class="tag">Your land, your timing</span></div>
       </div>
     </div>
   </div>
@@ -309,18 +322,20 @@ footer p{flex:1;min-width:16em;max-width:110ch}
 <section class="band tinted" id="returns">
   <div class="wrap">
     <h2>Your land earns <span class="br">twice.</span></h2>
-    <p class="lead">Its value rises, and its harvest pays you. Move the sliders to your own view of the market. Each plant is one year of holding: the stem is your land's value, and the bunch on top is the harvest income you've collected.</p>
+    <p class="lead">Its value rises, and its harvest pays you. Pick a plot, then move the sliders to see what it could be worth.</p>
     <div class="calc">
       <div class="panel" aria-label="Calculator inputs">
         <div class="fld"><span class="lbl">Plot size</span><div class="plots" id="plots"></div></div>
         <div class="fld"><span class="lbl" id="qlbl">How many</span>
           <div class="stepper"><button type="button" id="qm" aria-label="Fewer">−</button><input id="qty" type="number" min="1" max="50" value="1" inputmode="numeric" aria-labelledby="qlbl"><button type="button" id="qp" aria-label="More">+</button></div></div>
-        <div class="fld"><label class="lbl" for="yrs">Hold for <span class="val" id="yv">5 years</span></label><input id="yrs" type="range" min="1" max="15" value="5"></div>
-        <div class="fld"><label class="lbl" for="appr">Land value growth a year <span class="val" id="av">15%</span></label><input id="appr" type="range" min="0" max="40" step="1" value="15"><div class="chips" id="chips"></div></div>
-        <div class="fld"><label class="lbl" for="farmr">Harvest income a year <span class="val" id="fv">5%</span></label><input id="farmr" type="range" min="0" max="20" step="0.5" value="5"><small class="hint">As a share of the price you paid, from year 2. An estimate: harvests and market prices vary.</small>
+        <div class="fld"><label class="lbl" for="yrs">How long you keep it <span class="val" id="yv">5 years</span></label><input id="yrs" type="range" min="1" max="15" value="5"></div>
+        <div class="fld"><label class="lbl" for="appr">How much land prices rise each year <span class="val" id="av">15%</span></label><input id="appr" type="range" min="0" max="40" step="1" value="15"><div class="chips" id="chips"></div></div>
+        <div class="fld"><label class="lbl" for="farmr">Harvest income each year <span class="val" id="fv">5%</span></label><input id="farmr" type="range" min="0" max="20" step="0.5" value="5"><small class="hint">Of what you paid, from year 2. Harvests vary.</small>
           <label class="tog"><input type="checkbox" id="farm" checked> Join the farming programme</label></div>
-        <label class="tog"><input type="checkbox" id="svy"> Include registered survey fee (₦450,000 per 300–700 sqm plot)</label>
-        <div class="fld" style="margin-top:18px"><label class="lbl" for="inf">Prices in Nigeria rising by</label><div class="inl"><input id="inf" type="number" min="0" max="60" step="0.01" value="14.06" inputmode="decimal"><span>% a year</span></div><small class="hint" id="infsrc">Headline inflation, NBS, October 2026. Change it to test your own view.</small></div>
+        <details class="adv"><summary>More options</summary>
+          <label class="tog"><input type="checkbox" id="svy"> Add the registered survey fee (₦450,000 per 300–700 sqm plot)</label>
+          <div class="fld" style="margin-top:14px"><label class="lbl" for="inf">Prices in Nigeria rising by</label><div class="inl"><input id="inf" type="number" min="0" max="60" step="0.01" value="14.06" inputmode="decimal"><span>% a year</span></div><small class="hint" id="infsrc">Headline inflation, NBS, October 2026.</small></div>
+        </details>
       </div>
       <div class="panel" aria-live="polite">
         <div class="mini"><span>Projected</span><b id="mv"></b></div>
@@ -329,14 +344,14 @@ footer p{flex:1;min-width:16em;max-width:110ch}
           <div class="roi"><b id="roi"></b><span id="ann"></span></div>
         </div>
         <div class="fig"><svg id="chart" role="img" aria-label="Year by year value, drawn as plantain plants, against the cost of living"></svg></div>
-        <div class="legend"><span><i style="background:#cdbfa4"></i>What you paid</span><span><i style="background:#027E41"></i>Land value growth</span><span><i style="background:#F2C811"></i>Harvest income collected</span><span><i style="background:none;border-top:3px dashed #b54708;height:0;vertical-align:4px"></i>Cost of living: what the same naira must grow to, just to keep up</span></div>
+        <div class="legend"><span><i style="background:#cdbfa4"></i>What you paid</span><span><i style="background:#027E41"></i>Land value growth</span><span><i style="background:#F2C811"></i>Harvest income collected</span><span><i style="background:none;border-top:3px dashed #b54708;height:0;vertical-align:4px"></i>Cost of living</span></div>
         <dl class="kv" id="kv"></dl>
-        <div class="today"><h3>In today's money, after <span id="ty">5 years</span></h3>
+        <div class="today"><h3>What that's worth in today's money, after <span id="ty">5 years</span></h3>
           <div class="tbar"><span>Your plot and harvest</span><div><i id="tb1"></i></div><b id="tv1"></b></div>
           <div class="tbar"><span>The same naira kept as cash</span><div><i id="tb2" class="cash"></i></div><b id="tv2"></b></div>
           <p class="note" id="tnote" style="margin-top:6px"></p></div>
         <a class="btn b-green" href="#book" id="sendp" style="width:100%;margin-top:16px">Lock in the offer price, book an inspection</a>
-        <p class="note">Illustrative only, not a promise or guarantee. Land values can rise more slowly or fall, and harvest payouts vary with yield and market prices. Harvest income is counted from year 2, after the first audited cycle; farming terms are set out in the participation agreement. "Today's money" divides future values by the price rise you set above.</p>
+        <p class="note">An illustration, not a promise. Land prices can rise more slowly or fall, and harvest income varies with each harvest and the market. Farming terms are in the participation agreement.</p>
       </div>
     </div>
   </div>
@@ -394,7 +409,7 @@ footer p{flex:1;min-width:16em;max-width:110ch}
   <div class="wrap">
     <h2>A new development by <span class="br">Uvest.</span></h2>
     <p class="lead">In almost a decade, Uvest Realty has built infrastructure-led residential estates where your property works as hard as you do.</p>
-    <div class="nums"><div><b>15+</b><span>projects delivered</span></div><div><b>1,000+</b><span>clients served</span></div><div><b>4,000+</b><span>realtors in our network</span></div></div>
+    <div class="nums" id="nums"><div><b>15+</b><span>projects delivered</span></div><div><b data-count="2113" data-from="10">2,113</b><span>clients served</span></div><div><b>500+</b><span>sales partners</span></div></div>
     <div class="proj">
       <div><b>Green Gardens</b>The dual-advantage investment, Lagos &amp; Ogun</div>
       <div><b>The Villa</b>Nigeria's first biophilic estate</div>
@@ -406,10 +421,12 @@ footer p{flex:1;min-width:16em;max-width:110ch}
 
 <section class="band" id="faq">
   <div class="wrap two">
-    <div>
+    <div class="faq-side">
       <h2>Questions buyers <span class="br">ask us</span></h2>
-      <p class="lead">Still unsure? Call <b class="nw">0810 038 5559</b>, or come and stand on the land yourself.</p>
-      <a class="btn b-green" href="#book" style="margin-top:20px">Book a site inspection</a>
+      <p class="lead">Still unsure? Come and stand on the land yourself. Pick any day and we'll take you round.</p>
+      <figure class="faq-photo"><img src="img/aerial.jpg" alt="Plantain rows at Banana Highland, Ilishan-Remo" loading="eager"><figcaption>Banana Highland, Ilishan-Remo</figcaption></figure>
+      <ul class="checks"><li>Title document and full right to build</li><li>Farming is optional, with no yearly fees</li><li>Audited harvest accounts every cycle</li><li>Flexible payment plans in the estate pack</li></ul>
+      <div class="faq-cta"><a class="btn b-green" href="#book">Book a site inspection</a><a class="btn b-ghost" href="tel:+2348100385559">Call 0810 038 5559</a></div>
     </div>
     <div>
       <details open><summary>Is this a farming investment?</summary><p>No. Banana Highland is a residential estate. Farming is a temporary way to put your empty plot to work. Nothing permanent is built or planted, so your plot can be cleared once you're ready to build.</p></details>
@@ -543,7 +560,7 @@ try{const saved=JSON.parse(localStorage.getItem('bh-calc3')||'{}');Object.assign
 if(!PLOTS.some(p=>p.id===st.plot))st.plot='p500';
 $('plots').innerHTML=PLOTS.map(p=>`<label><input type="radio" name="plot" value="${p.id}"><b>${p.name}</b>${N(p.price)}</label>`).join('');
 $('chips').innerHTML=CFG.calc.presets.map(([n,v])=>`<button type="button" data-a="${v}">${n} ${P(v)}</button>`).join('');
-$('infsrc').textContent=CFG.inflationSource+'. Change it to test your own view.';
+$('infsrc').textContent=CFG.inflationSource+'.';
 const pct=v=>(Math.round(v*1000)/10).toString().replace(/\.0$/,'')+'%';
 const sync=()=>{document.querySelectorAll('[name=plot]').forEach(r=>r.checked=r.value===st.plot);$('qty').value=st.qty;$('yrs').value=st.yrs;$('appr').value=Math.round(st.appr*100);$('farmr').value=st.farmr*100;$('farm').checked=st.farm;$('farmr').disabled=!st.farm;$('svy').checked=st.svy;if(document.activeElement!==$('inf'))$('inf').value=+(st.inf*100).toFixed(2);
   document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.a-st.appr)<1e-9))};
@@ -575,13 +592,13 @@ const render=()=>{
   try{localStorage.setItem('bh-calc3',JSON.stringify(st))}catch(e){}
   cur=calc();const c=cur,p=c.p,yl=st.yrs+(st.yrs>1?' years':' year');
   $('yv').textContent=yl;$('ty').textContent=yl;$('av').textContent=pct(st.appr);$('fv').textContent=st.farm?pct(st.farmr):'Not joined';$('qlbl').textContent='How many '+p.unit;
-  $('rl').textContent=`Land value plus harvest income after ${yl}`;
+  $('rl').textContent=`What you could have after ${yl}`;
   $('tv').textContent=N(c.total);$('mv').textContent=N(c.total)+' · +'+P(c.roi);
   $('roi').textContent=(c.roi>=0?'+':'')+P(c.roi);$('ann').textContent='about '+pct(c.ann)+' a year';
-  const rows=[['You pay'+(OFFER?' (special offer)':''),N(c.cost)+(c.svy?' incl. survey':'')]];
-  if(OFFER)rows.push(['List price of the same land from 21 Dec',N(c.listVal)]);
-  rows.push(['Land value after '+yl+' at '+pct(st.appr)+' a year',N(c.val)],['Harvest income a year, from year 2',st.farm?N(c.yearly):'Not joined'],['Harvest income collected',N(c.inc)]);
-  $('kv').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')+`<dt class="tot">Total gain</dt><dd class="tot">${N(c.gain)}</dd>`;
+  const rows=[['You pay today',N(c.cost)+(c.svy?' incl. survey':'')]];
+  if(OFFER)rows.push(['Same land from 21 Dec',N(c.listVal)]);
+  rows.push(['Your land in '+yl,N(c.val)],['Harvest income',st.farm?N(c.inc):'Not joined']);
+  $('kv').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')+`<dt class="tot">You gain</dt><dd class="tot">${N(c.gain)}</dd>`;
   const mx=Math.max(c.realPlot,c.cost);
   $('tb1').style.width=(c.realPlot/mx*100).toFixed(1)+'%';$('tb2').style.width=(c.realCash/mx*100).toFixed(1)+'%';
   $('tv1').textContent=N(c.realPlot);$('tv2').textContent=N(c.realCash);
@@ -625,6 +642,19 @@ $('tiers').innerHTML=PLOTS.map(p=>`<div class="tier${p.pop?' pop':''}"><span cla
 $('pi').innerHTML=PLOTS.map(p=>`<option value="${p.id}">${p.name} · ${N(p.price)}</option>`).join('')+'<option value="unsure">Not sure yet</option>';
 $('pi').value=st.plot;
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a)$('pi').value=a.dataset.p;if(e.target.closest('#sendp'))$('pi').value=st.plot});
+
+// count-up on the client number when it comes into view
+{
+  const els=[...document.querySelectorAll('[data-count]')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce&&'IntersectionObserver' in window){
+    els.forEach(el=>el.textContent=(+el.dataset.from).toLocaleString('en-NG'));
+    const run=el=>{const to=+el.dataset.count,from=+el.dataset.from,t0=performance.now(),dur=1800;
+      const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-(1-k)**3;el.textContent=Math.round(from+(to-from)*e).toLocaleString('en-NG');if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+    const countObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){run(e.target);countObs.unobserve(e.target)}},{threshold:.6});
+    els.forEach(el=>countObs.observe(el));
+  }
+}
 
 // lead form
 $('lead').addEventListener('submit',e=>{
